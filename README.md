@@ -79,22 +79,12 @@ are happy; nothing goes live until it is on `main`.
 
 ## The "Get notified" form
 
-GitHub Pages cannot store anything, so the form needs a mailing-list service to
-collect addresses. Until one is set up, the form opens the visitor's email app with a
-message to `fivestarcam@gmail.com` ready to send.
-
-To switch on a service:
-
-1. Sign up for one that accepts a plain form post, such as
-   [Formspree](https://formspree.io) or [Buttondown](https://buttondown.com).
-2. Put its form address in `notifyEndpoint` at the top of `main.js`, for example
-   `notifyEndpoint: "https://formspree.io/f/abcd1234",`.
-3. Update the "This website" section of `privacy.html` to name the service.
-4. Push, then send yourself a test sign-up.
-
-The contact address used by the fallback is `contactEmail` in the same place. The
-address also appears in `index.html` (footer and `<noscript>` notes) and
-`privacy.html`; search for it to change it everywhere.
+Both forms (`data-source="hero"` and `"cta"`) post JSON to `/api/notify`, a Cloudflare
+Pages Function that stores the address in D1 (see "Get notified list" below). It only
+works on Cloudflare Pages (the live site and previews), not on GitHub Pages or
+`python3 -m http.server`. The contact address shown if a sign-up fails is `contactEmail`
+in `main.js`; it also appears in `index.html` (footer and `<noscript>` notes) and
+`privacy.html`, so search for it to change it everywhere.
 
 ## Refreshing the screenshots
 
@@ -153,3 +143,62 @@ hostname to the Cloudflare address, and every page's canonical link names the
 Cloudflare address, so search engines treat github.io as a duplicate. The cleaner
 long-term fix (a redirect-only GitHub Pages branch, or turning Pages off) is
 described in `docs/seo.md`.
+
+## Get notified list (Cloudflare D1)
+
+**How it works.** The form posts to `/api/notify`, a Cloudflare Pages Function in
+`functions/api/notify.js`. It checks the address, requires consent, ignores bots (hidden
+honeypot field), limits each visitor to 5 attempts an hour and saves the address in a D1
+database called `meterforge-subscribers`. Repeat sign-ups are ignored. The table
+`subscribers` holds email, created_at, source (which form), consent, a hashed IP, a
+truncated user agent and `unsubscribed_at` (blank while subscribed). The schema is
+`db/schema.sql`. It only works on Cloudflare Pages (meterforge.pages.dev and previews),
+not on GitHub Pages.
+
+**Deploys.** `.github/workflows/deploy.yml` creates the database if it is missing, writes
+`wrangler.toml` with the `DB` binding, applies `db/schema.sql` and deploys. The API token
+secret needs both "Cloudflare Pages: Edit" and "D1: Edit". `functions/`, `db/` and `docs/`
+are never published as site files. Optional: set a secret `IP_PEPPER` on the Pages project
+to make the IP hashes harder to reverse.
+
+**View it.** Cloudflare dashboard > Storage & Databases > D1 > `meterforge-subscribers` >
+Console, then run `SELECT * FROM subscribers;`.
+
+**Export it** (needs python3 only). Create an API token with "D1: Read" (or Edit), store it
+once in the Keychain, then run the script. The repo is public, so write the CSV outside it:
+
+```bash
+security add-generic-password -s meterforge-cloudflare -a "$USER" -w   # paste the token
+python3 tools/export-subscribers.py --out ~/Documents
+```
+
+This writes `subscribers-YYYY-MM-DD.csv` (email, created_at, source) for everyone who has
+not unsubscribed. Add `--all` to include unsubscribed people. `CLOUDFLARE_API_TOKEN` in the
+environment is used instead of the Keychain if set.
+
+**Delete someone on request** (Console):
+
+```sql
+DELETE FROM subscribers WHERE email = 'person@example.com';
+```
+
+**Record an unsubscribe** (keeps proof they opted out, and the export skips them):
+
+```sql
+UPDATE subscribers SET unsubscribed_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE email = 'person@example.com';
+```
+
+**Test rows.** Run the workflow by hand (Actions > Run workflow) with "cleanup_test_rows"
+ticked to delete any `test+...@example.com` addresses.
+
+**Mailout checklist (Australian Spam Act 2003).**
+
+- Consent: only email people on the list who agreed (the form records this); do not add
+  addresses from anywhere else.
+- Identify the sender: say the email is from MeterForge / Cameron Macdonald and include a
+  contact address.
+- Working unsubscribe: every email needs a clear, free way to opt out (a link or "reply
+  UNSUBSCRIBE" you actually act on).
+- Honour opt-outs within 5 business days: record them with the SQL above and re-export
+  before every send.
+- Keep the list private: never commit CSV exports; send with bcc or a mailing tool.

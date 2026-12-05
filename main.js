@@ -1,21 +1,12 @@
 /* MeterForge site: the launch-list form, header and mobile menu, tap-to-enlarge screenshots and scroll reveals. */
 
 /* ---------------------------------------------------------------------------
-   Settings: edit these two lines.
+   Settings
 
-   notifyEndpoint: where the "Get notified" form sends email addresses.
-     Leave it empty ("") and the form opens the visitor's email app instead,
-     with a message to contactEmail ready to send.
-     Examples once you have signed up for a service:
-       Formspree:  "https://formspree.io/f/your-form-id"
-       Buttondown: "https://buttondown.com/api/emails/embed-subscribe/your-username"
-     (The form sends one field called "email". If you switch it on, also update
-     the "This website" part of privacy.html to name the service.)
-
-   contactEmail: used for the email fallback.
+   The "Get notified" forms post to /api/notify (a Cloudflare Pages Function, see
+   functions/api/notify.js and the README). contactEmail is shown if a sign-up fails.
 --------------------------------------------------------------------------- */
 const CONFIG = {
-  notifyEndpoint: "",
   contactEmail: "fivestarcam@gmail.com",
 };
 
@@ -32,35 +23,11 @@ const CONFIG = {
     if (kind) note.classList.add(kind);
   }
 
-  function mailtoFor(email) {
-    const subject = "Notify me when MeterForge launches";
-    const body = "Please add " + email + " to the MeterForge launch list.";
-    return "mailto:" + CONFIG.contactEmail +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
-  }
-
-  // Some services do not answer cross-site requests; fall back to a normal form post in a new tab.
-  function postNatively(email) {
-    const f = document.createElement("form");
-    f.method = "POST";
-    f.action = CONFIG.notifyEndpoint;
-    f.target = "_blank";
-    const input = document.createElement("input");
-    input.type = "hidden";
-    input.name = "email";
-    input.value = email;
-    f.appendChild(input);
-    document.body.appendChild(f);
-    f.submit();
-    f.remove();
-  }
-
   document.querySelectorAll("form[data-notify]").forEach(function (form) {
     const input = form.querySelector('input[type="email"]');
     const button = form.querySelector('button[type="submit"]');
     const note = form.querySelector("[data-note]");
-    const trap = form.querySelector('input[name="_gotcha"]');
+    const trap = form.querySelector('input[name="website"]');
 
     input.addEventListener("input", function () {
       input.removeAttribute("aria-invalid");
@@ -68,7 +35,6 @@ const CONFIG = {
 
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
-      if (trap && trap.value) return; // a bot filled the hidden field
 
       const email = input.value.trim();
       if (!EMAIL_RE.test(email)) {
@@ -78,33 +44,35 @@ const CONFIG = {
         return;
       }
 
-      if (!CONFIG.notifyEndpoint) {
-        window.location.href = mailtoFor(email);
-        setNote(note, "Your email app should open with a message ready to send. If it does not, email " + CONFIG.contactEmail + ".", "is-ok");
-        return;
-      }
-
       button.disabled = true;
       setNote(note, "Adding you to the list...");
       try {
-        const data = new FormData();
-        data.append("email", email);
-        const res = await fetch(CONFIG.notifyEndpoint, {
+        const res = await fetch("/api/notify", {
           method: "POST",
-          body: data,
-          headers: { Accept: "application/json" },
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            email: email,
+            source: form.dataset.source || "",
+            consent: true,
+            website: trap ? trap.value : "",
+          }),
         });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        form.reset();
-        setNote(note, "Thanks, you are on the list. One email when MeterForge is ready.", "is-ok");
-      } catch (err) {
-        if (err instanceof TypeError) {
-          postNatively(email); // network or cross-site refusal: let the browser post it
+        let data = {};
+        try { data = await res.json(); } catch (e) {}
+        if (res.ok && data.ok) {
           form.reset();
-          setNote(note, "Thanks. Please confirm in the tab that just opened.", "is-ok");
+          setNote(note, data.status === "already"
+            ? "You are already on the list. Nothing more to do."
+            : "Thanks, you are on the list. One email when MeterForge is ready.", "is-ok");
+        } else if (res.status === 400 && data.error) {
+          setNote(note, data.error, "is-error");
+        } else if (res.status === 429) {
+          setNote(note, "Too many attempts. Please try again in a little while.", "is-error");
         } else {
-          setNote(note, "That did not go through. Please try again, or email " + CONFIG.contactEmail + ".", "is-error");
+          throw new Error("HTTP " + res.status);
         }
+      } catch (err) {
+        setNote(note, "That did not go through. Please try again, or email " + CONFIG.contactEmail + ".", "is-error");
       } finally {
         button.disabled = false;
       }
