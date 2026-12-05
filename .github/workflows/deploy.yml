@@ -46,6 +46,11 @@ jobs:
             --exclude 'README.md' --exclude 'dist' \
             --exclude 'functions' --exclude 'db' --exclude 'docs' \
             --exclude 'wrangler.toml' --exclude '.gitignore' --exclude '.DS_Store'
+          # Give the stylesheet and scripts a new address on every deploy (?v=<commit>), so a
+          # browser that cached an older copy fetches the new one instead of mixing old CSS with new pages.
+          V="${GITHUB_SHA::8}"
+          sed -i -E "s#(href|src)=\"(/?)(styles\.css|main\.js|early\.js)\"#\1=\"\2\3?v=${V}\"#g" dist/*.html
+          grep -ho '\(styles\.css\|main\.js\|early\.js\)?v=[0-9a-f]*' dist/*.html | sort | uniq -c
           ls -la dist
 
       # Creates the Pages project on the first run; on later runs it already exists and this step is skipped over.
