@@ -80,7 +80,6 @@ jobs:
           database_name = "${D1_NAME}"
           database_id = "${DB_ID}"
           EOF
-          sed -i 's/^          //' wrangler.toml
           cat wrangler.toml
           npx --yes wrangler@4 d1 execute "$D1_NAME" --remote --file db/schema.sql || fail "Could not apply db/schema.sql."
 
