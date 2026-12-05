@@ -13,7 +13,8 @@ index.html          the home page: hero, features, how it works, styles, sign-up
 privacy.html        privacy policy (keep this URL: it has been linked from elsewhere)
 404.html            "page not found" (GitHub Pages serves it for any missing page)
 styles.css          all styling, colours at the top (dark first, light underneath)
-main.js             sign-up form settings and behaviour, header border, scroll reveals
+main.js             sign-up form settings and behaviour, mobile menu, tap-to-enlarge screenshots,
+                    header border, scroll reveals
 favicon.ico         browser tab icon (also assets/icons/favicon.svg)
 site.webmanifest    name and icons for "add to home screen"
 robots.txt          lets search engines in and points at the sitemap
@@ -21,7 +22,9 @@ sitemap.xml         list of pages and images for search engines
 .nojekyll           tells GitHub Pages to serve the files exactly as they are
 logo.png            the old icon file, kept so existing links to it keep working
 assets/
-  img/              screenshots (WebP) and og-image.jpg, the social-share picture
+  img/              screenshots (WebP) and og-image.jpg, the social-share picture. Each is up to four
+                    files: name.webp (desktop, dark), name-light.webp, and name-m.webp / name-m-light.webp
+                    (tighter phone crops)
   icons/            favicon, Apple touch icon, app icons and logo sizes
 tools/
   make-images.py    optional: rebuilds the screenshots and icons from the app
@@ -61,10 +64,14 @@ are happy; nothing goes live until it is on `main`.
   used when the visitor's computer is in light mode.
 - **FAQ**: each question is a `<details>` block near the bottom of `index.html`. Copy
   one to add a question.
-- **Seed styles**: the `<ul class="chips">` lists in the Styles section.
-- **Screenshots**: replace a file in `assets/img/` with one of the same name, or run
-  the script below. If a new picture has a different size, update the `width` and
-  `height` on its `<img>` tag so the page does not jump while loading.
+- **Seed styles**: the `<ul class="chips">` lists in the Styles section (new styles carry `class="is-new"`).
+- **Screenshots**: run the script below. Each screenshot is a `<picture>` with a phone crop
+  (`-m`, used at 640 px wide and under), a light version (used when the visitor's system is in
+  light mode) and the desktop dark default. If a picture's size changes, update the `width` and
+  `height` on its `<img>` and `<source>` tags so the page does not jump while loading. JavaScript
+  wraps each one in a button that opens it full size (the desktop picture, scrollable on phones).
+- **Mobile menu**: the `<button class="menu-toggle">` in the header; the same links as the desktop
+  nav, shown as a full-width panel at 900 px wide and under.
 - **Launch day**: change the "Coming soon" line in the hero, swap the "Get notified"
   buttons for download links, and update the FAQ answers about release and price.
 
@@ -89,8 +96,8 @@ address also appears in `index.html` (footer and `<noscript>` notes) and
 
 ## Refreshing the screenshots
 
-`tools/make-images.py` renders the app's screens with a developer build of MeterForge
-(the `--snapshot` command), crops and compresses them into `assets/img/`, and rebuilds
+`tools/make-images.py` renders the app's screens twice (dark and light) with a developer build
+of MeterForge (the `--snapshot` command), crops the desktop and phone versions and compresses them into `assets/img/`, and rebuilds
 the favicons and `og-image.jpg`. It expects the MeterForge app repo next to this
 folder (or set `MF_APP_REPO`) and needs Pillow (`pip3 install pillow`).
 
@@ -98,8 +105,9 @@ folder (or set `MF_APP_REPO`) and needs Pillow (`pip3 install pillow`).
 python3 tools/make-images.py
 ```
 
-The crop boxes are listed at the top of the script; adjust them if the app's layout
-changes.
+The snapshot flags (`SHOTS`) and crop boxes (`IMAGES`, desktop and `phone`) are listed at the top
+of the script; adjust them if the app's layout changes. `--no-render` reuses snapshots already
+in the work folder.
 
 ## Search and sharing
 

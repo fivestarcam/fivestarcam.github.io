@@ -30,9 +30,12 @@ WORK = Path(tempfile.gettempdir()) / "meterforge-site-shots"
 IMG = SITE / "assets" / "img"
 ICONS = SITE / "assets" / "icons"
 
-# name -> snapshot flags (each renders the 1440 x 920 main window unless it says otherwise)
+# name -> snapshot flags. Each is rendered twice, once per theme (--theme dark|light), as
+# <name>-dark.png and <name>-light.png. The main window is 1440 x 920 unless --size says otherwise.
+THEMES = ("dark", "light")
 SHOTS = {
     "song": ["--audio-demo"],
+    "bank": ["--audio-demo", "--riff-bank"],
     "meter": ["--meter-popover", "--meter", "7/8", "--demo-song"],
     "cycle": ["--starter", "1", "--cycle-open", "--circle-mode", "1"],
     "groove78": ["--starter", "0"],
@@ -40,20 +43,34 @@ SHOTS = {
     "tempo": ["--tempo-demo"],
     "mixer": ["--audio-demo", "--drawer-full"],
     "export": ["--audio-demo", "--export-dialog"],
+    "seedmenu": ["--seed-menu"],
+    "hotkeys": ["--hotkeys", "--size", "1100x640", "--select", "seed"],
 }
 
-# output name -> (shot, crop box (left, top, right, bottom) or None, widths to write)
-CROPS = {
-    "hero": ("song", None, [1440, 960]),
-    "meters": ("meter", (352, 72, 800, 528), [448]),
-    "cycles": ("cycle", (0, 366, 1440, 884), [1200]),
-    "circle": ("groove78", (1098, 368, 1440, 884), [342]),
-    "seed": ("groove78", (0, 282, 1094, 620), [1094]),
-    "riffs": ("song", (0, 56, 1440, 400), [1200]),
-    "tempo": ("tempo", (0, 56, 1440, 200), [1200]),
-    "mixer": ("mixer", (0, 56, 1440, 885), [1000]),
-    "export": ("export", (416, 206, 1026, 476), [610]),
-    "starter": ("newsong", (312, 402, 788, 848), [476]),
+# Every image becomes up to four files, so each visitor gets the one that suits them:
+#   <name>.webp          desktop, dark         <name>-light.webp          desktop, light
+#   <name>-m.webp        phone crop, dark      <name>-m-light.webp        phone crop, light
+# The phone crops are tighter, zoomed-in parts of the same screen so the text stays readable at
+# 360-430 px wide. The page picks between them with <picture> (see index.html).
+#
+# name -> dict(shot, box = crop (left, top, right, bottom) or None, widths = output widths,
+#              phone = crop box for the phone version, or a list of boxes stacked top to bottom, or None)
+IMAGES = {
+    "hero":    dict(shot="song", box=None, widths=[1440, 960], phone=(190, 56, 630, 400)),
+    "meters":  dict(shot="meter", box=(352, 72, 800, 528), widths=[448], phone=None),
+    "cycles":  dict(shot="cycle", box=(0, 366, 1440, 884), widths=[1200], phone=(1098, 366, 1440, 740)),
+    "circle":  dict(shot="groove78", box=(1098, 368, 1440, 884), widths=[342], phone=None),
+    "seed":    dict(shot="groove78", box=(0, 282, 1094, 620), widths=[1094], phone=(0, 326, 440, 606)),
+    "riffs":   dict(shot="song", box=(0, 56, 1440, 400), widths=[1200], phone=(150, 196, 590, 400)),
+    "bank":    dict(shot="bank", box=(0, 0, 1440, 920), widths=[1200], phone=(1042, 56, 1440, 500)),
+    "tempo":   dict(shot="tempo", box=(0, 56, 1440, 200), widths=[1200], phone=(200, 56, 700, 200)),
+    # the mixer's riff strips and master, with the middle of the faders cut out
+    "mixer":   dict(shot="mixer", box=(0, 56, 1440, 885), widths=[1000],
+                    phone=[(930, 92, 1440, 420), (930, 846, 1440, 885)]),
+    "export":  dict(shot="export", box=(416, 206, 1026, 476), widths=[610], phone=(416, 206, 846, 476)),
+    "starter": dict(shot="newsong", box=(312, 402, 788, 848), widths=[476], phone=None),
+    "hotkeys": dict(shot="hotkeys", box=(20, 14, 1081, 626), widths=[1000], phone=(300, 232, 780, 424)),
+    "seedmenu": dict(shot="seedmenu", box=None, widths=[320], phone=None),
 }
 
 
@@ -67,30 +84,50 @@ def find_binary():
 def render():
     binary = find_binary()
     WORK.mkdir(parents=True, exist_ok=True)
-    settings = WORK / "settings"
-    settings.mkdir(exist_ok=True)
     for name, flags in SHOTS.items():
-        out = WORK / f"{name}.png"
-        cmd = [str(binary), "--snapshot", str(out), "--settings-dir", str(settings)] + flags
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-        print(name, res.stdout.strip().splitlines()[-1:] or res.returncode)
+        for theme in THEMES:
+            out = WORK / f"{name}-{theme}.png"
+            # a fresh settings folder every time, so one shot's saved state (such as the Riff bank
+            # panel being open) never leaks into the next
+            with tempfile.TemporaryDirectory() as settings:
+                cmd = [str(binary), "--snapshot", str(out), "--settings-dir", settings, "--theme", theme] + flags
+                res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+            print(name, theme, res.stdout.strip().splitlines()[-1:] or res.returncode)
 
 
-def save_webp(im, path, quality=84):
+def save_webp(im, path, quality=82):
     im.save(path, "WEBP", quality=quality, method=6)
     print("wrote", path.relative_to(SITE), im.size, f"{path.stat().st_size // 1024} KB")
 
 
+def resized(im, w):
+    return im if w == im.width else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+
+
+def stacked(parts):
+    """Stack crops top to bottom (used to cut the middle out of a tall strip)."""
+    out = Image.new("RGB", (parts[0].width, sum(p.height for p in parts)))
+    y = 0
+    for p in parts:
+        out.paste(p, (0, y))
+        y += p.height
+    return out
+
+
 def build_screens():
     IMG.mkdir(parents=True, exist_ok=True)
-    for out, (shot, box, widths) in CROPS.items():
-        im = Image.open(WORK / f"{shot}.png").convert("RGB")
-        if box:
-            im = im.crop(box)
-        for i, w in enumerate(widths):
-            scaled = im if w == im.width else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-            suffix = "" if i == 0 else f"-{w}"
-            save_webp(scaled, IMG / f"{out}{suffix}.webp")
+    for name, spec in IMAGES.items():
+        for theme in THEMES:
+            tail = "-light" if theme == "light" else ""
+            full = Image.open(WORK / f"{spec['shot']}-{theme}.png").convert("RGB")
+            im = full.crop(spec["box"]) if spec["box"] else full
+            for i, w in enumerate(spec["widths"]):
+                extra = "" if i == 0 else f"-{w}"
+                save_webp(resized(im, w), IMG / f"{name}{extra}{tail}.webp")
+            ph = spec["phone"]
+            if ph:
+                boxes = ph if isinstance(ph, list) else [ph]
+                save_webp(stacked([full.crop(b) for b in boxes]), IMG / f"{name}-m{tail}.webp")
 
 
 def icon_square(size, background=None):
@@ -144,7 +181,7 @@ def build_og():
     ImageDraw.Draw(glow).ellipse((620, -120, 1400, 640), fill=(255, 90, 31, 46))
     og.alpha_composite(glow.filter(ImageFilter.GaussianBlur(120)))
 
-    shot = Image.open(WORK / "song.png").convert("RGB").crop((0, 0, 1100, 920))
+    shot = Image.open(WORK / "song-dark.png").convert("RGB").crop((0, 0, 1100, 920))
     shot = shot.resize((round(shot.width * 0.62), round(shot.height * 0.62)), Image.LANCZOS)
     shot = rounded(shot, 14)
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))

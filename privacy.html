@@ -2,7 +2,7 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy policy | MeterForge</title>
 <meta name="description" content="MeterForge is an offline desktop app. Your songs, recordings and settings stay on your computer. No account, no sign-in, no analytics.">
 <meta name="author" content="Cameron Macdonald">
@@ -22,6 +22,7 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
 <script src="main.js" defer></script>
 </head>
 <body>
@@ -33,15 +34,21 @@
       <img src="assets/icons/logo-96.png" width="36" height="36" alt="">
       <span>MeterForge</span>
     </a>
-    <nav class="site-nav" aria-label="Main">
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
       <ul>
         <li><a href="./#features">Features</a></li>
+        <li><a href="./#riff-bank">Riff bank</a></li>
         <li><a href="./#how">How it works</a></li>
         <li><a href="./#styles">Styles</a></li>
         <li><a href="./#faq">FAQ</a></li>
+        <li class="nav-cta"><a class="btn" href="./#notify">Get notified</a></li>
       </ul>
     </nav>
-    <a class="btn btn-small" href="./#notify">Get notified</a>
+    <a class="btn btn-small header-cta" href="./#notify">Get notified</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <span class="sr-only">Menu</span>
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
   </div>
 </header>
 

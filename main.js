@@ -1,4 +1,4 @@
-/* MeterForge site: the launch-list form, the header shadow and the scroll reveals. */
+/* MeterForge site: the launch-list form, header and mobile menu, tap-to-enlarge screenshots and scroll reveals. */
 
 /* ---------------------------------------------------------------------------
    Settings: edit these two lines.
@@ -119,6 +119,101 @@ const CONFIG = {
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* Mobile menu ------------------------------------------------------------ */
+  const toggle = document.querySelector("[data-menu-toggle]");
+  const nav = document.querySelector("[data-nav]");
+  if (toggle && nav) {
+    const root = document.documentElement;
+    const wide = window.matchMedia("(min-width: 901px)");
+    const label = toggle.querySelector(".sr-only");
+    const isOpen = function () { return toggle.getAttribute("aria-expanded") === "true"; };
+    const setMenu = function (open, returnFocus) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (label) label.textContent = open ? "Close menu" : "Menu";
+      nav.classList.toggle("is-open", open);
+      root.classList.toggle("menu-open", open);
+      if (!open && returnFocus) toggle.focus();
+    };
+    toggle.addEventListener("click", function () { setMenu(!isOpen()); });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!isOpen()) return;
+      if (e.key === "Escape") { setMenu(false, true); return; }
+      if (e.key === "Tab") {
+        // keep Tab inside the open menu: the toggle and the links
+        const items = [toggle].concat(Array.prototype.slice.call(nav.querySelectorAll("a")));
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    const onWide = function () { if (wide.matches && isOpen()) setMenu(false); };
+    if (wide.addEventListener) wide.addEventListener("change", onWide); else wide.addListener(onWide);
+  }
+
+  /* Tap to enlarge ----------------------------------------------------------- */
+  const dialogOk = typeof HTMLDialogElement === "function";
+  const shots = dialogOk ? document.querySelectorAll("picture > img[data-full]") : [];
+  if (shots.length) {
+    const lb = document.createElement("dialog");
+    lb.className = "lightbox";
+    lb.setAttribute("aria-label", "Enlarged screenshot");
+    lb.innerHTML =
+      '<div class="lb-bar"><p class="lb-hint">Pinch or scroll to look closer. Esc or Close to go back.</p>' +
+      '<button type="button" class="lb-close">Close</button></div>' +
+      '<div class="lb-scroll" tabindex="0" role="group" aria-label="Screenshot, scrollable"><img class="lb-img" alt=""></div>';
+    document.body.appendChild(lb);
+    const closeBtn = lb.querySelector(".lb-close");
+    const scroller = lb.querySelector(".lb-scroll");
+    const big = lb.querySelector(".lb-img");
+    const light = window.matchMedia("(prefers-color-scheme: light)");
+    const phone = window.matchMedia("(max-width: 640px)");
+    const lockPage = function (on) { document.documentElement.classList.toggle("lb-open", on); };
+    let opener = null;
+
+    const open = function (btn, img) {
+      opener = btn;
+      big.src = (light.matches && img.dataset.fullLight) ? img.dataset.fullLight : img.dataset.full;
+      big.alt = img.alt;
+      scroller.classList.toggle("is-natural", phone.matches);
+      lb.showModal();
+      lockPage(true);
+      scroller.scrollTop = 0;
+      scroller.scrollLeft = 0;
+      closeBtn.focus();
+    };
+    lb.addEventListener("close", function () {
+      lockPage(false);
+      big.removeAttribute("src");
+      if (opener) opener.focus();
+    });
+    closeBtn.addEventListener("click", function () { lb.close(); });
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb || e.target === scroller) lb.close(); // a tap on the dark area
+    });
+    lb.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      const items = [closeBtn, scroller];
+      const i = items.indexOf(document.activeElement);
+      e.preventDefault();
+      items[(i + (e.shiftKey ? items.length - 1 : 1)) % items.length].focus();
+    });
+
+    shots.forEach(function (img) {
+      const pic = img.parentElement;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "zoom";
+      btn.setAttribute("aria-label", "Enlarge screenshot: " + img.alt);
+      btn.setAttribute("aria-haspopup", "dialog");
+      pic.parentNode.insertBefore(btn, pic);
+      btn.appendChild(pic);
+      btn.addEventListener("click", function () { open(btn, img); });
+    });
   }
 
   /* Scroll reveals --------------------------------------------------------- */
