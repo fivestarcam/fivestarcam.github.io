@@ -1,0 +1,55 @@
+# Deploys the site to Cloudflare Pages.
+#   push to main          -> production (your live site)
+#   push to any other branch -> a preview at https://<branch>.<project>.pages.dev
+#   Actions tab > Deploy to Cloudflare Pages > Run workflow -> deploy the chosen branch by hand
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   an API token with the "Cloudflare Pages: Edit" permission
+#   CLOUDFLARE_ACCOUNT_ID  your Cloudflare account ID
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  deployments: write
+
+env:
+  PROJECT_NAME: meterforge   # the Cloudflare Pages project name
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Only the public site files are uploaded (no README, tools, workflows or git history).
+      - name: Collect site files
+        run: |
+          mkdir dist
+          rsync -a ./ dist/ \
+            --exclude '.git' --exclude '.github' --exclude 'tools' \
+            --exclude 'README.md' --exclude 'dist' --exclude '.DS_Store'
+          ls -la dist
+
+      # Creates the Pages project on the first run; on later runs it already exists and this step is skipped over.
+      - name: Create the Pages project if it does not exist
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create ${{ env.PROJECT_NAME }} --production-branch=main
+
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ env.PROJECT_NAME }} --branch=${{ github.ref_name }} --commit-dirty=true
