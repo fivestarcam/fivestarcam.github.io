@@ -48,10 +48,9 @@ jobs:
           fetch-depth: 0
 
       # Owner's rule: no reference to AI tools in tracked files or commit messages. Files only until the
-      # history rewrite is done; then switch to: bash tools/check-attribution.sh --range "<before>..<sha>"
       # (the push event's "before" is all zeros on a new branch: fall back to --files-only there).
       - name: Attribution check
-        run: bash tools/check-attribution.sh --files-only
+        run: bash tools/check-attribution.sh
 
       # Only an explicit list of public site files is uploaded (nothing else in the repo can ever be published).
       # A new page or file type must be added to this list.
