@@ -319,7 +319,7 @@ html.menu-open .site-header { background: var(--bg); }
 .chips-violet li { background: color-mix(in srgb, var(--violet) 13%, transparent); border-color: color-mix(in srgb, var(--violet) 45%, transparent); }
 .chips li.is-new { border-color: var(--accent); padding-left: 28px; }
 .chips li.is-new::before { content: ""; position: absolute; left: 12px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--accent); }
-.shot-menu { max-width: 320px; justify-self: center; }
+.shot-menu { max-width: 380px; justify-self: center; }
 .fine { font-size: 0.875rem; color: var(--text-dim); margin-top: 28px; }
 
 /* Call to action */
@@ -429,7 +429,7 @@ html.menu-open .site-header { background: var(--bg); }
   .mini-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .steps { grid-template-columns: 1fr 1fr; }
   .styles-layout { grid-template-columns: 1fr; gap: 36px; }
-  .shot-menu { max-width: 280px; }
+  .shot-menu { max-width: 340px; }
 }
 
 /* Navigation collapses into a menu */

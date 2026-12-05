@@ -5,7 +5,7 @@
 <script src="early.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MeterForge | Odd-Meter Drum Programmer for Metal and Djent</title>
-<meta name="description" content="Write metal, djent and odd-meter drum parts fast. Seed ideas in any meter, record riffs, export MIDI and audio. Coming soon for Mac and Windows.">
+<meta name="description" content="Write metal, djent and odd-meter drum parts fast. One click seeds a groove in any meter, then record riffs, keep ideas and export MIDI and audio. Coming soon for Mac and Windows.">
 <meta name="author" content="Cameron Macdonald">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <!-- Search engine ownership tags go here once you have them (see docs/seo.md):
@@ -76,11 +76,13 @@
       "featureList": [
         "Any meter and grouping, such as 7/8 as 2+2+3",
         "Polymetric cycles that run across the bar line",
-        "Seed ideas in metal, djent and tribute styles",
+        "One-click Seed button and Seed panel with 28 metal, djent and tribute styles",
         "Record riffs over the drums",
         "Riff bank of reusable ideas",
+        "Select bars and the riff audio under them together",
         "VST3 and Audio Unit plug-ins on riff tracks",
-        "Export MIDI, WAV, MP3 and stems"
+        "Export MIDI, WAV, MP3 and stems",
+        "Light and dark looks"
       ],
       "screenshot": [
         "https://meterforge.app/assets/img/hero.webp",
@@ -115,6 +117,14 @@
         },
         {
           "@type": "Question",
+          "name": "How does Seed work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press the Seed button (or G) and MeterForge writes a drum part that fits the meter and grouping of your bars. Open the Seed panel to pick from a gallery of 28 styles, grouped into Metal and Tributes, and to choose where the idea goes: the selected bars, this bar, this section, a number of bars from here or a new section. Not right? Press Seed again for another take. You can also right-click a bar or section to seed it. Every seed is one undo."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How much will it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -134,7 +144,7 @@
           "name": "Does it need the internet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. MeterForge works completely offline. There is no account, no sign-in and no tracking, and your songs never leave your computer unless you export them and send them yourself."
+            "text": "No. MeterForge works completely offline. There is no account, no sign-in and no tracking, and your songs never leave your computer unless you export them and send them yourself. The one exception is optional: MeterForge can check for a new version, and it asks you first."
           }
         },
         {
@@ -183,6 +193,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Any audio interface your computer recognises should work. On Windows, MeterForge also supports ASIO drivers for low-latency monitoring through your amp sim."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it tell me about updates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you let it. MeterForge asks once whether to check for a new version (at most once a day, and never while you play, record or export). It shows what changed and lets you download it, wait or skip. Every update is signed and checked first, and a check sends only your platform and update channel."
           }
         },
         {
@@ -280,27 +298,29 @@
         <p>MeterForge is a writing tool, not a DAW. Seed a groove, hear it loop, play your riff over it and bank the good ones before the idea slips away. Odd meters are no obstacle: every bar can have its own meter and grouping.</p>
       </header>
 
-      <article class="feature feature-wide reveal">
+      <article id="seed" class="feature feature-wide reveal">
         <div class="feature-text">
           <div>
             <p class="tag amber">Seed ideas</p>
-            <h3>Stuck? Seed an idea</h3>
-            <p>Click Seed idea and it writes a drum part that fits the meter and grouping of the bars you picked, so it works in 13/16 as well as 4/4. Choose a style, set the density, add a matching cymbal part, and reroll until something bites. Keep the bars you like and reroll the rest. Every seed is one undo.</p>
+            <h3>Stuck? Press Seed</h3>
+            <p>The big Seed button sits in the transport bar. Press it and MeterForge writes a drum part that fits the meter and grouping of the bars you picked, so it works in 13/16 as well as 4/4. Not quite right? Try another until something bites, keep the bars you like and seed the rest again. Every seed is one undo.</p>
+            <p>Open the Seed panel to steer it. Browse a gallery of styles grouped into Metal and Tributes, each with a one-line feel and a typical tempo, then choose where the idea goes: the selected bars, this bar, this section, a set number of bars from here, or a brand new section. You can also right-click any bar or section and seed it from there.</p>
           </div>
           <ul class="ticks">
             <li>28 styles, from djent and thall to blast beats, d-beat and the sludge of Neurosis</li>
+            <li>Search the gallery by style, band or feel, and star your favourites</li>
+            <li>Set the density, add a matching cymbal part, and optionally a tempo that suits the style</li>
             <li>Phrases with variation and fills, not one bar on repeat</li>
-            <li>Optionally sets a tempo that suits the style</li>
           </ul>
         </div>
         <figure class="shot">
           <picture>
-            <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/img/seed-m-light.webp" width="760" height="321">
-            <source media="(max-width: 640px)" srcset="assets/img/seed-m.webp" width="760" height="321">
-            <source media="(prefers-color-scheme: light)" srcset="assets/img/seed-light.webp" width="1094" height="338">
-            <img src="assets/img/seed.webp" width="1094" height="338" loading="lazy" decoding="async"
+            <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/img/seed-m-light.webp" width="372" height="844">
+            <source media="(max-width: 640px)" srcset="assets/img/seed-m.webp" width="372" height="844">
+            <source media="(prefers-color-scheme: light)" srcset="assets/img/seed-light.webp" width="940" height="920">
+            <img src="assets/img/seed.webp" width="940" height="920" loading="lazy" decoding="async"
                  data-full="assets/img/seed.webp" data-full-light="assets/img/seed-light.webp"
-                 alt="The Seed idea button with a style menu, density slider and cymbals option above 7/8 bars of crash, hi-hat, snare and kick.">
+                 alt="The accent-coloured Seed button in the transport bar and the Seed panel docked on the right: a Seed into choice, the chosen style with its tempo guide, a big Seed button, density and cymbals controls, a search box and a gallery of styles grouped under Metal and Tributes.">
           </picture>
         </figure>
       </article>
@@ -315,6 +335,7 @@
           <ul class="ticks">
             <li>Up to eight riff tracks, or import audio</li>
             <li>VST3 plug-ins, plus Audio Units on Mac, up to eight per track</li>
+            <li>Select bars and the riff audio under them in one drag, then copy, move or repeat it all as one</li>
             <li>Audio can follow the bars when you move or repeat them</li>
           </ul>
         </div>
@@ -339,7 +360,7 @@
             <p>Each idea is rendered once when you save it, so previews are instant, play through your plug-ins and never touch the song you are working on.</p>
           </div>
           <ul class="ticks">
-            <li>Save bars, sections or a whole song, up to five minutes</li>
+            <li>A Riff bank button next to Mixer opens it. Add bars, a section or a whole song in one click, or right-click a bar, section or clip</li>
             <li>Search by name, tag, key or tuning, or show only ideas near your song's tempo</li>
             <li>Drag an idea straight onto the arrangement, or insert it at the marker or over the selected bars</li>
             <li>It lands at its own tempo and matches riff tracks by name. One undo takes it back out</li>
@@ -397,8 +418,8 @@
           <picture>
             <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/img/cycles-m-light.webp" width="760" height="234">
             <source media="(max-width: 640px)" srcset="assets/img/cycles-m.webp" width="760" height="234">
-            <source media="(prefers-color-scheme: light)" srcset="assets/img/cycles-light.webp" width="1200" height="432">
-            <img src="assets/img/cycles.webp" width="1200" height="432" loading="lazy" decoding="async"
+            <source media="(prefers-color-scheme: light)" srcset="assets/img/cycles-light.webp" width="1200" height="465">
+            <img src="assets/img/cycles.webp" width="1200" height="465" loading="lazy" decoding="async"
                  data-full="assets/img/cycles.webp" data-full-light="assets/img/cycles-light.webp"
                  alt="A 23-step kick cycle open over four 4/4 bars, with green restart markers in bars 1, 2 and 3, and the cycle drawn as a 23-point circle.">
           </picture>
@@ -418,8 +439,8 @@
         </div>
         <figure class="shot shot-narrow">
           <picture>
-            <source media="(prefers-color-scheme: light)" srcset="assets/img/circle-light.webp" width="342" height="516">
-            <img src="assets/img/circle.webp" width="342" height="516" loading="lazy" decoding="async"
+            <source media="(prefers-color-scheme: light)" srcset="assets/img/circle-light.webp" width="342" height="558">
+            <img src="assets/img/circle.webp" width="342" height="558" loading="lazy" decoding="async"
                  data-full="assets/img/circle.webp" data-full-light="assets/img/circle-light.webp"
                  alt="The circle view of a 7/8 bar grouped 2+2+3, with kick, snare, hi-hat and crash rings, above the Euclidean card set to three kick hits over 14 steps.">
           </picture>
@@ -469,14 +490,14 @@
         <article class="card reveal">
           <div class="card-shot">
           <picture>
-            <source media="(prefers-color-scheme: light)" srcset="assets/img/starter-light.webp" width="476" height="446">
-            <img src="assets/img/starter.webp" width="476" height="446" loading="lazy" decoding="async"
+            <source media="(prefers-color-scheme: light)" srcset="assets/img/starter-light.webp" width="516" height="492">
+            <img src="assets/img/starter.webp" width="516" height="492" loading="lazy" decoding="async"
                  data-full="assets/img/starter.webp" data-full-light="assets/img/starter-light.webp"
-                 alt="The Start with a shape card offering a 7/8 groove, 23 over 4, a thall breakdown or a blank song.">
+                 alt="The Seed a groove card on a new song, with a style box, a Seed 4 bars button and starter shapes: a 7/8 groove, 23 over 4, a thall breakdown or a blank song.">
           </picture>
           </div>
-          <h4>Start with a shape</h4>
-          <p>A new song offers a 7/8 groove, a 23-step kick cycle over 4/4 or a thall breakdown, so you hear what the app can do in one click. Or start blank and paint.</p>
+          <h4>Start with a groove</h4>
+          <p>A new song leads with Seed a groove: pick a style and seed four bars straight away. Or start from a 7/8 groove, a 23-step kick cycle over 4/4 or a thall breakdown, or start blank and paint.</p>
         </article>
         <article class="card card-wide reveal">
           <div class="card-shot">
@@ -495,9 +516,10 @@
       <ul class="mini-grid" aria-label="More features">
         <li class="reveal"><h4>Edit while it plays</h4><p>Paint, seed and rearrange with the loop running. You hear each change on the next pass.</p></li>
         <li class="reveal"><h4>A real drum kit</h4><p>A built-in sampled kit across 13 lanes: kick, snare, four toms, hats, ride, bell, china and two crashes. Accents and ghost notes included.</p></li>
+        <li class="reveal"><h4>Smooth scrolling</h4><p>Swipe sideways with two fingers over the arrangement, riff tracks or step grid and all three move together.</p></li>
         <li class="reveal"><h4>Light and dark</h4><p>Dark by default, a designed light look, or match your system and switch with it, live and with no restart.</p></li>
         <li class="reveal"><h4>Help built in</h4><p>A searchable guide that starts with a five-minute Getting started walkthrough, then musical examples and a Hotkeys view for every shortcut.</p></li>
-        <li class="reveal"><h4>What's new, in the app</h4><p>Every version's changes, newest first and searchable, under Help. Nothing to go and find on a website.</p></li>
+        <li class="reveal"><h4>What's new, in the app</h4><p>Every version's changes, newest first and searchable, under Help. MeterForge can also tell you when a new version is out, if you let it.</p></li>
         <li class="reveal"><h4>One undo for a whole idea</h4><p>A seed, an insert or a pull from the Riff bank is a single undo step, so trying things costs nothing.</p></li>
         <li class="reveal"><h4>Low latency on Windows</h4><p>ASIO driver support, so you can play through your amp sim without the lag.</p></li>
         <li class="reveal"><h4>Autosave and recovery</h4><p>Your song is saved in the background every couple of minutes, and unsaved work is offered back after a crash.</p></li>
@@ -517,7 +539,7 @@
         <li class="reveal">
           <span class="step-num" aria-hidden="true">01</span>
           <h3>Seed or paint a groove</h3>
-          <p>Pick a meter and how it is felt (7/8 as 2+2+3, say), then seed an idea in your style or paint hits on the grid. Loop it and keep editing while it plays.</p>
+          <p>Pick a meter and how it is felt (7/8 as 2+2+3, say), then press Seed for an idea in your style, or paint hits on the grid. Loop it and keep editing while it plays.</p>
         </li>
         <li class="reveal">
           <span class="step-num" aria-hidden="true">02</span>
@@ -544,7 +566,7 @@
       <header class="section-head">
         <p class="eyebrow">Seed styles</p>
         <h2 id="styles-title">28 ways to get past a blank page</h2>
-        <p>Each style writes for the meter in front of it, so a gallop in 7/8 is still a gallop. The style menu is grouped into Metal and Tributes, and Any picks one of the nine metal styles at random.</p>
+        <p>Each style writes for the meter in front of it, so a gallop in 7/8 is still a gallop. The Seed panel groups them into Metal and Tributes, and Any picks one of the nine metal styles at random.</p>
       </header>
       <div class="styles-layout reveal">
         <div class="styles">
@@ -552,36 +574,36 @@
           <ul class="chips">
             <li>Djent</li><li>Thall</li><li>Blast beat</li><li>Gallop</li><li>D-beat / Skank</li><li>Half-time</li><li>Double kick</li><li>Breakdown</li><li>Groove</li>
           </ul>
-          <h3 class="styles-label">Tributes <span class="new-note"><span class="new-dot" aria-hidden="true"></span>Recently added</span></h3>
+          <h3 class="styles-label">Tributes</h3>
           <ul class="chips chips-violet">
-            <li class="is-new">Neurosis<span class="sr-only"> (new)</span></li>
-            <li class="is-new">Cult of Luna<span class="sr-only"> (new)</span></li>
-            <li class="is-new">TesseracT<span class="sr-only"> (new)</span></li>
-            <li class="is-new">Converge<span class="sr-only"> (new)</span></li>
-            <li class="is-new">Leprous<span class="sr-only"> (new)</span></li>
-            <li class="is-new">Night Verses<span class="sr-only"> (new)</span></li>
-            <li class="is-new">Every time I die: the breakdowns<span class="sr-only"> (new)</span></li>
-            <li>Meshuggah (reworked)</li>
-            <li>Stoner desert prog (Elder, reworked)</li>
-            <li>Tool</li>
-            <li>Every time I die</li>
-            <li>Post (Cult of Luna, Isis, Neurosis)</li>
-            <li>The Police</li>
-            <li>Blood sugar era chilli peppers</li>
-            <li>Hip hop (clipping)</li>
-            <li>Cypress hill</li>
-            <li>Super tech: Frontier</li>
-            <li>Super tech: Dillinger escape plan</li>
-            <li>Super tech: Five star prison cell</li>
+            <li>Reggae-rock one-drop (e.g. The Police)</li>
+            <li>Industrial stutter chaos (e.g. Frontierer)</li>
+            <li>Spastic math chaos (e.g. The Dillinger Escape Plan)</li>
+            <li>Odd-cell technical death metal (e.g. Five Star Prison Cell)</li>
+            <li>Ghost-note funk punk (e.g. Red Hot Chili Peppers)</li>
+            <li>Hard trap hip hop (e.g. clipping.)</li>
+            <li>Lazy 90s boom bap (e.g. Cypress Hill)</li>
+            <li>Chaotic Southern metalcore (e.g. Every Time I Die)</li>
+            <li>Odd-cycle polyrhythmic groove (e.g. Meshuggah)</li>
+            <li>Fuzzy desert prog groove (e.g. Elder)</li>
+            <li>Slow-build post-metal (e.g. Isis, Cult of Luna)</li>
+            <li>Fibonacci tom-melody prog (e.g. Tool)</li>
+            <li>Hypnotic tribal post-metal (e.g. Neurosis)</li>
+            <li>Two-drummer layered build (e.g. Cult of Luna)</li>
+            <li>Ghost-note polymeter djent (e.g. TesseracT)</li>
+            <li>Grind-and-sludge mathcore (e.g. Converge)</li>
+            <li>Staccato precision prog (e.g. Leprous)</li>
+            <li>Linear post-hardcore grooves (e.g. Night Verses)</li>
+            <li>Southern mosh breakdowns (e.g. Every Time I Die)</li>
           </ul>
           <p class="fine">Band names describe a musical style only. MeterForge is not affiliated with or endorsed by any of these artists.</p>
         </div>
         <figure class="shot shot-menu">
           <picture>
-            <source media="(prefers-color-scheme: light)" srcset="assets/img/seedmenu-light.webp" width="320" height="690">
-            <img src="assets/img/seedmenu.webp" width="320" height="690" loading="lazy" decoding="async"
+            <source media="(prefers-color-scheme: light)" srcset="assets/img/seedmenu-light.webp" width="420" height="690">
+            <img src="assets/img/seedmenu.webp" width="420" height="690" loading="lazy" decoding="async"
                  data-full="assets/img/seedmenu.webp" data-full-light="assets/img/seedmenu-light.webp"
-                 alt="The Seed idea style menu, with a Metal heading over Any, Djent, Thall, Blast beat, Gallop, D-beat, Half-time, Double kick, Breakdown and Groove, and a Tributes heading over the band-inspired styles including Neurosis, Cult of Luna, TesseracT, Converge, Leprous and Night Verses.">
+                 alt="The Seed style menu, with a Metal heading over Any, Djent, Thall, Blast beat, Gallop, D-beat, Half-time, Double kick, Breakdown and Groove, and a Tributes heading over the band-inspired styles, each named for its style with an example band, such as Odd-cycle polyrhythmic groove (e.g. Meshuggah).">
           </picture>
         </figure>
       </div>
@@ -621,6 +643,10 @@
           <p>Soon. It is being tested now. Join the list above and you will get one email when it is ready to download.</p>
         </details>
         <details>
+          <summary>How does Seed work?</summary>
+          <p>Press the Seed button (or G) and MeterForge writes a drum part that fits the meter and grouping of your bars. Open the Seed panel to pick from a gallery of 28 styles, grouped into Metal and Tributes, and to choose where the idea goes: the selected bars, this bar, this section, a number of bars from here or a new section. Not right? Press Seed again for another take. You can also right-click a bar or section to seed it. Every seed is one undo.</p>
+        </details>
+        <details>
           <summary>How much will it cost?</summary>
           <p>MeterForge will be a one-off purchase of A$29, with no subscription. Everyone on the mailing list gets it for A$19 at launch. Every update within a major version is free, so if you buy version 1 you get every 1.x update; a future version 2 would be a discounted upgrade for existing owners. The final price will be confirmed at launch.</p>
         </details>
@@ -630,7 +656,7 @@
         </details>
         <details>
           <summary>Does it need the internet?</summary>
-          <p>No. MeterForge works completely offline. There is no account, no sign-in and no tracking, and your songs never leave your computer unless you export them and send them yourself.</p>
+          <p>No. MeterForge works completely offline. There is no account, no sign-in and no tracking, and your songs never leave your computer unless you export them and send them yourself. The one exception is optional: MeterForge can check for a new version, and it asks you first.</p>
         </details>
         <details>
           <summary>What is the Riff bank?</summary>
@@ -655,6 +681,10 @@
         <details>
           <summary>Will my audio interface work?</summary>
           <p>Any audio interface your computer recognises should work. On Windows, MeterForge also supports ASIO drivers for low-latency monitoring through your amp sim.</p>
+        </details>
+        <details>
+          <summary>Does it tell me about updates?</summary>
+          <p>If you let it. MeterForge asks once whether to check for a new version (at most once a day, and never while you play, record or export). It shows what changed and lets you download it, wait or skip. Every update is signed and checked first, and a check sends only your platform and update channel.</p>
         </details>
         <details>
           <summary>How will I know what changes between versions?</summary>

@@ -44,6 +44,8 @@ SHOTS = {
     "mixer": ["--audio-demo", "--drawer-full"],
     "export": ["--audio-demo", "--export-dialog"],
     "seedmenu": ["--seed-menu"],
+    # the docked Seed panel with a tribute style chosen (18 is the Meshuggah style; the index is the row in seedStyleInfo in the app's PatternLibrary.cpp)
+    "seedpanel": ["--audio-demo", "--seed-panel", "--seed-style", "18"],
     "hotkeys": ["--hotkeys", "--size", "1100x640", "--select", "seed"],
 }
 
@@ -64,10 +66,11 @@ IMAGES = {
     "hero":    dict(shot="song", box=None, widths=[1440, 960], phone=(0, 0, 1100, 860)),
     "meters":  dict(shot="meter", box=(352, 72, 800, 528), widths=[448], phone=None),
     # bar header, the 23-step cycle lane and the drum lanes, with the Seed row above
-    "cycles":  dict(shot="cycle", box=(0, 366, 1440, 884), widths=[1200], phone=(0, 282, 1100, 620)),
-    "circle":  dict(shot="groove78", box=(1098, 368, 1440, 884), widths=[342], phone=None),
-    # Seed row (button, style menu, density) plus lane names and the first two bars of the grid
-    "seed":    dict(shot="groove78", box=(0, 282, 1094, 620), widths=[1094], phone=(0, 282, 800, 620)),
+    "cycles":  dict(shot="cycle", box=(0, 326, 1440, 884), widths=[1200], phone=(0, 326, 1100, 664)),
+    "circle":  dict(shot="groove78", box=(1098, 326, 1440, 884), widths=[342], phone=None),
+    # the Seed button in the transport bar and the docked Seed panel (style, Seed button, density, style gallery);
+    # the phone crop is just the panel
+    "seed":    dict(shot="seedpanel", box=(500, 0, 1440, 920), widths=[940], phone=(1068, 56, 1440, 900)),
     # section strip, tempo lane and both riff tracks with their headers and clips
     "riffs":   dict(shot="song", box=(0, 56, 1440, 400), widths=[1200], phone=(0, 56, 860, 400)),
     # the whole Riff bank panel, header to Insert button
@@ -76,9 +79,9 @@ IMAGES = {
     # the whole mixer is used at phone width too (a cut-down mixer hides the point)
     "mixer":   dict(shot="mixer", box=(0, 56, 1440, 885), widths=[1000], phone=None),
     "export":  dict(shot="export", box=(416, 206, 1026, 476), widths=[610], phone=None),
-    "starter": dict(shot="newsong", box=(312, 402, 788, 848), widths=[476], phone=None),
+    "starter": dict(shot="newsong", box=(290, 358, 806, 850), widths=[516], phone=None),
     "hotkeys": dict(shot="hotkeys", box=(20, 14, 1081, 626), widths=[1000], phone=None),
-    "seedmenu": dict(shot="seedmenu", box=None, widths=[320], phone=None),
+    "seedmenu": dict(shot="seedmenu", box=None, widths=[420], phone=None),
 }
 
 
