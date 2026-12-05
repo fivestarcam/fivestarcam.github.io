@@ -47,8 +47,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Owner's rule: no reference to AI tools in tracked files or commit messages. Files only until the
-      # (the push event's "before" is all zeros on a new branch: fall back to --files-only there).
+      # Owner's rule: no reference to AI tools in tracked files or commit messages (last 200 commits).
       - name: Attribution check
         run: bash tools/check-attribution.sh
 
