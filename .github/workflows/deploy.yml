@@ -4,13 +4,18 @@
 #   Actions tab > Deploy to Cloudflare Pages > Run workflow -> deploy the chosen branch by hand
 #
 # Needs two repository secrets (Settings > Secrets and variables > Actions):
-#   CLOUDFLARE_API_TOKEN   an API token with the "Cloudflare Pages: Edit" permission
+#   CLOUDFLARE_API_TOKEN   an API token with "Cloudflare Pages: Edit" AND "D1: Edit" permissions
 #   CLOUDFLARE_ACCOUNT_ID  your Cloudflare account ID
 name: Deploy to Cloudflare Pages
 
 on:
   push:
   workflow_dispatch:
+    inputs:
+      cleanup_test_rows:
+        description: "Also delete test sign-ups (test+...@example.com) from the subscribers table"
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -22,6 +27,9 @@ permissions:
 
 env:
   PROJECT_NAME: meterforge   # the Cloudflare Pages project name
+  D1_NAME: meterforge-subscribers
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
 jobs:
   deploy:
@@ -35,7 +43,9 @@ jobs:
           mkdir dist
           rsync -a ./ dist/ \
             --exclude '.git' --exclude '.github' --exclude 'tools' \
-            --exclude 'README.md' --exclude 'dist' --exclude '.DS_Store'
+            --exclude 'README.md' --exclude 'dist' \
+            --exclude 'functions' --exclude 'db' --exclude 'docs' \
+            --exclude 'wrangler.toml' --exclude '.gitignore' --exclude '.DS_Store'
           ls -la dist
 
       # Creates the Pages project on the first run; on later runs it already exists and this step is skipped over.
@@ -47,9 +57,37 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages project create ${{ env.PROJECT_NAME }} --production-branch=main
 
+      # The subscribers database: create it if missing, bind it to the Functions, apply the schema.
+      - name: Set up the D1 database and wrangler.toml
+        run: |
+          fail() {
+            echo "::error::$1"
+            echo "Check that CLOUDFLARE_API_TOKEN has the 'D1: Edit' (Account) and 'Cloudflare Pages: Edit' permissions." >&2
+            exit 1
+          }
+          npx --yes wrangler@4 d1 create "$D1_NAME" || echo "d1 create did not succeed (fine if the database already exists)."
+          npx --yes wrangler@4 d1 list --json > d1-list.json || fail "Could not list D1 databases."
+          DB_ID=$(python3 -c "import json,sys; print(next((d.get('uuid') or d.get('database_id') or '' for d in json.load(open('d1-list.json')) if d['name']==sys.argv[1]), ''))" "$D1_NAME")
+          rm -f d1-list.json
+          [ -n "$DB_ID" ] || fail "Database $D1_NAME does not exist and could not be created."
+          cat > wrangler.toml <<EOF
+          name = "${PROJECT_NAME}"
+          pages_build_output_dir = "dist"
+          compatibility_date = "2025-01-01"
+
+          [[d1_databases]]
+          binding = "DB"
+          database_name = "${D1_NAME}"
+          database_id = "${DB_ID}"
+          EOF
+          sed -i 's/^          //' wrangler.toml
+          cat wrangler.toml
+          npx --yes wrangler@4 d1 execute "$D1_NAME" --remote --file db/schema.sql || fail "Could not apply db/schema.sql."
+
+      - name: Delete test sign-ups (manual runs only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.cleanup_test_rows }}
+        run: npx --yes wrangler@4 d1 execute "$D1_NAME" --remote --command "DELETE FROM subscribers WHERE email LIKE 'test+%@example.com'; DELETE FROM rate_limits;"
+
+      # Runs from the repo root so wrangler finds functions/ and wrangler.toml (output dir: dist).
       - name: Deploy
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=${{ env.PROJECT_NAME }} --branch=${{ github.ref_name }} --commit-dirty=true
+        run: npx --yes wrangler@4 pages deploy --project-name="$PROJECT_NAME" --branch="${{ github.ref_name }}" --commit-dirty=true

@@ -108,3 +108,62 @@ Graph and Twitter tags (using `assets/img/og-image.jpg`, 1200 x 630) and basic
 structured data. If the site moves to its own domain, search the files for
 `fivestarcam.github.io` and replace it (in `index.html`, `privacy.html`,
 `robots.txt` and `sitemap.xml`), and add a `CNAME` file containing the domain.
+
+## Get notified list (Cloudflare D1)
+
+**How it works.** The form posts to `/api/notify`, a Cloudflare Pages Function in
+`functions/api/notify.js`. It checks the address, requires consent, ignores bots (hidden
+honeypot field), limits each visitor to 5 attempts an hour and saves the address in a D1
+database called `meterforge-subscribers`. Repeat sign-ups are ignored. The table
+`subscribers` holds email, created_at, source (which form), consent, a hashed IP, a
+truncated user agent and `unsubscribed_at` (blank while subscribed). The schema is
+`db/schema.sql`. It only works on Cloudflare Pages (meterforge.pages.dev and previews),
+not on GitHub Pages.
+
+**Deploys.** `.github/workflows/deploy.yml` creates the database if it is missing, writes
+`wrangler.toml` with the `DB` binding, applies `db/schema.sql` and deploys. The API token
+secret needs both "Cloudflare Pages: Edit" and "D1: Edit". `functions/`, `db/` and `docs/`
+are never published as site files. Optional: set a secret `IP_PEPPER` on the Pages project
+to make the IP hashes harder to reverse.
+
+**View it.** Cloudflare dashboard > Storage & Databases > D1 > `meterforge-subscribers` >
+Console, then run `SELECT * FROM subscribers;`.
+
+**Export it** (needs python3 only). Create an API token with "D1: Read" (or Edit), store it
+once in the Keychain, then run the script. The repo is public, so write the CSV outside it:
+
+```bash
+security add-generic-password -s meterforge-cloudflare -a "$USER" -w   # paste the token
+python3 tools/export-subscribers.py --out ~/Documents
+```
+
+This writes `subscribers-YYYY-MM-DD.csv` (email, created_at, source) for everyone who has
+not unsubscribed. Add `--all` to include unsubscribed people. `CLOUDFLARE_API_TOKEN` in the
+environment is used instead of the Keychain if set.
+
+**Delete someone on request** (Console):
+
+```sql
+DELETE FROM subscribers WHERE email = 'person@example.com';
+```
+
+**Record an unsubscribe** (keeps proof they opted out, and the export skips them):
+
+```sql
+UPDATE subscribers SET unsubscribed_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE email = 'person@example.com';
+```
+
+**Test rows.** Run the workflow by hand (Actions > Run workflow) with "cleanup_test_rows"
+ticked to delete any `test+...@example.com` addresses.
+
+**Mailout checklist (Australian Spam Act 2003).**
+
+- Consent: only email people on the list who agreed (the form records this); do not add
+  addresses from anywhere else.
+- Identify the sender: say the email is from MeterForge / Cameron Macdonald and include a
+  contact address.
+- Working unsubscribe: every email needs a clear, free way to opt out (a link or "reply
+  UNSUBSCRIBE" you actually act on).
+- Honour opt-outs within 5 business days: record them with the SQL above and re-export
+  before every send.
+- Keep the list private: never commit CSV exports; send with bcc or a mailing tool.
