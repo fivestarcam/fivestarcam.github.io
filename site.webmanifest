@@ -7,8 +7,28 @@
   "background_color": "#0f1013",
   "theme_color": "#0f1013",
   "icons": [
-    { "src": "assets/icons/icon-192.png", "type": "image/png", "sizes": "192x192" },
-    { "src": "assets/icons/icon-512.png", "type": "image/png", "sizes": "512x512" },
-    { "src": "assets/icons/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+    {
+      "src": "assets/icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "id": "/",
+  "lang": "en-AU",
+  "categories": [
+    "music",
+    "productivity"
   ]
 }
