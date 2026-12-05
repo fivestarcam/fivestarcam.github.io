@@ -1,7 +1,7 @@
 # MeterForge website
 
-The "coming soon" brochure site for MeterForge, served by GitHub Pages at
-<https://fivestarcam.github.io/>.
+The "coming soon" brochure site for MeterForge, served by Cloudflare Pages at
+<https://meterforge.pages.dev/>.
 
 Plain static HTML, CSS and a little JavaScript. No build step, no framework and no
 dependencies: edit a file, refresh the browser, push.
@@ -44,7 +44,9 @@ exactly as GitHub Pages will.)
 
 ## Publish
 
-GitHub Pages publishes whatever is on the `main` branch, usually within a minute:
+Pushing `main` publishes the live site through Cloudflare Pages (see
+`.github/workflows/deploy.yml`); any other branch gets a preview at
+`https://<branch>.meterforge.pages.dev`:
 
 ```bash
 git add -A
@@ -111,8 +113,43 @@ in the work folder.
 
 ## Search and sharing
 
-Each page has a title, description and canonical URL; the home page also has Open
-Graph and Twitter tags (using `assets/img/og-image.jpg`, 1200 x 630) and basic
-structured data. If the site moves to its own domain, search the files for
-`fivestarcam.github.io` and replace it (in `index.html`, `privacy.html`,
-`robots.txt` and `sitemap.xml`), and add a `CNAME` file containing the domain.
+Each page has a unique title, description and canonical URL; the home page also has
+Open Graph and Twitter tags (using `assets/img/og-image.jpg`, 1200 x 630) and
+structured data (`WebSite`, `Person`, `SoftwareApplication` and `FAQPage`, in one
+`@graph`). The full audit, keyword research, off-site plan and the owner's
+Search Console and Bing steps are in `docs/seo.md`.
+
+Other files that matter for search and security:
+
+```
+early.js            runs first on every page: marks the page as scripted, and sends the
+                    old github.io address to the real site (only that hostname)
+_headers            Cloudflare Pages: cache lifetimes, security headers, CSP
+_redirects          Cloudflare Pages: sends /docs/* home (internal notes stay private)
+robots.txt, sitemap.xml
+<key>.txt           the IndexNow key file for Bing (the file name is the key)
+tools/set-base-url.py   changes the site address everywhere (below)
+```
+
+### The site address (one place to change)
+
+The canonical address is `https://meterforge.pages.dev`. It appears in `index.html`,
+`privacy.html`, `robots.txt`, `sitemap.xml` and `early.js`. When a custom domain is
+ready, change it everywhere with one command from this folder:
+
+```bash
+python3 tools/set-base-url.py https://meterforge.com
+```
+
+Then add the old address (`meterforge.pages.dev`) to `OLD_HOSTS` in `early.js` so it
+forwards to the new one (previews use other hostnames, so they are not affected),
+review with `git diff`, and push. Steps for attaching the domain are in `docs/seo.md`.
+
+### The old github.io address
+
+`main` is served both by Cloudflare Pages and by GitHub Pages
+(`https://fivestarcam.github.io`). `early.js` redirects any visit on the github.io
+hostname to the Cloudflare address, and every page's canonical link names the
+Cloudflare address, so search engines treat github.io as a duplicate. The cleaner
+long-term fix (a redirect-only GitHub Pages branch, or turning Pages off) is
+described in `docs/seo.md`.

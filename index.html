@@ -2,12 +2,16 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+<script src="early.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MeterForge: odd-meter drum programmer for Mac and Windows (coming soon)</title>
-<meta name="description" content="MeterForge is a drum programmer for writing metal and djent fast. Seed a drum part in seconds in any meter, record your riff over it, keep the best ideas in a Riff bank and export MIDI or audio. Coming soon for macOS and Windows.">
+<title>MeterForge | Odd-Meter Drum Programmer for Metal and Djent</title>
+<meta name="description" content="Write metal, djent and odd-meter drum parts fast. Seed ideas in any meter, record riffs, export MIDI and audio. Coming soon for Mac and Windows.">
 <meta name="author" content="Cameron Macdonald">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://fivestarcam.github.io/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<!-- Search engine ownership tags go here once you have them (see docs/seo.md):
+<meta name="google-site-verification" content="PASTE-TOKEN">
+<meta name="msvalidate.01" content="PASTE-TOKEN"> -->
+<link rel="canonical" href="https://meterforge.pages.dev/">
 <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fbfcfd" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
@@ -15,38 +19,183 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MeterForge">
 <meta property="og:locale" content="en_AU">
-<meta property="og:url" content="https://fivestarcam.github.io/">
+<meta property="og:url" content="https://meterforge.pages.dev/">
 <meta property="og:title" content="MeterForge: odd-meter drum programmer, coming soon">
-<meta property="og:description" content="Seed a groove, record the riff, keep the idea. A drum programmer for metal and djent, in any meter. Coming soon for macOS and Windows.">
-<meta property="og:image" content="https://fivestarcam.github.io/assets/img/og-image.jpg">
+<meta property="og:description" content="Write drum parts in 7/8, 13/16 and beyond. Seed ideas, polymetric cycles, record your riff over the drums and export. Coming soon for macOS and Windows.">
+<meta property="og:image" content="https://meterforge.pages.dev/assets/img/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The MeterForge icon and name beside a screenshot of the app's drum grid and riff tracks">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MeterForge: odd-meter drum programmer, coming soon">
-<meta name="twitter:description" content="Seed a groove, record the riff, keep the idea. Coming soon for macOS and Windows.">
-<meta name="twitter:image" content="https://fivestarcam.github.io/assets/img/og-image.jpg">
+<meta name="twitter:description" content="Write drum parts in 7/8, 13/16 and beyond. Coming soon for macOS and Windows.">
+<meta name="twitter:image" content="https://meterforge.pages.dev/assets/img/og-image.jpg">
+<meta name="twitter:image:alt" content="The MeterForge icon and name beside a screenshot of the app's drum grid and riff tracks">
 
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js');</script>
 <script src="main.js" defer></script>
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "MeterForge",
-  "url": "https://fivestarcam.github.io/",
-  "applicationCategory": "MultimediaApplication",
-  "applicationSubCategory": "Drum programmer",
-  "operatingSystem": "macOS, Windows",
-  "description": "A drum programmer for writing metal, djent and odd-meter drum parts.",
-  "image": "https://fivestarcam.github.io/assets/img/hero.webp",
-  "author": { "@type": "Person", "name": "Cameron Macdonald" }
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://meterforge.pages.dev/#website",
+      "url": "https://meterforge.pages.dev/",
+      "name": "MeterForge",
+      "inLanguage": "en-AU",
+      "publisher": {
+        "@id": "https://meterforge.pages.dev/#author"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://meterforge.pages.dev/#author",
+      "name": "Cameron Macdonald",
+      "url": "https://meterforge.pages.dev/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "AU"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://meterforge.pages.dev/#app",
+      "name": "MeterForge",
+      "url": "https://meterforge.pages.dev/",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Drum programmer",
+      "operatingSystem": "macOS 12 or later, Windows",
+      "description": "A standalone drum programmer for quickly writing metal, djent and odd-meter drum parts. Seed ideas in many styles, record riffs over the drums, keep ideas in a Riff bank, host VST3 and Audio Unit plug-ins, and export MIDI, WAV, MP3 and stems.",
+      "featureList": [
+        "Any meter and grouping, such as 7/8 as 2+2+3",
+        "Polymetric cycles that run across the bar line",
+        "Seed ideas in metal, djent and tribute styles",
+        "Record riffs over the drums",
+        "Riff bank of reusable ideas",
+        "VST3 and Audio Unit plug-ins on riff tracks",
+        "Export MIDI, WAV, MP3 and stems"
+      ],
+      "screenshot": [
+        "https://meterforge.pages.dev/assets/img/hero.webp",
+        "https://meterforge.pages.dev/assets/img/meters.webp",
+        "https://meterforge.pages.dev/assets/img/cycles.webp",
+        "https://meterforge.pages.dev/assets/img/circle.webp",
+        "https://meterforge.pages.dev/assets/img/seed.webp",
+        "https://meterforge.pages.dev/assets/img/riffs.webp",
+        "https://meterforge.pages.dev/assets/img/bank.webp",
+        "https://meterforge.pages.dev/assets/img/mixer.webp",
+        "https://meterforge.pages.dev/assets/img/export.webp"
+      ],
+      "image": "https://meterforge.pages.dev/assets/img/og-image.jpg",
+      "author": {
+        "@id": "https://meterforge.pages.dev/#author"
+      },
+      "publisher": {
+        "@id": "https://meterforge.pages.dev/#author"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://meterforge.pages.dev/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When is MeterForge out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Soon. It is being tested now. Join the list above and you will get one email when it is ready to download."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much will it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The price will be announced at launch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which computers does it run on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "macOS 12 (Monterey) or later, and Windows. The drum sounds are built in, so you need nothing else to start writing. An audio interface is only needed to record a riff."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it need the internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. MeterForge works completely offline. There is no account, no sign-in and no tracking, and your songs never leave your computer unless you export them and send them yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Riff bank?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A library of riffs and ideas that every project shares. You select bars, sections or a whole song, add them, and MeterForge keeps the drums, tempo, riff audio and plug-ins together. Later you can search the bank, preview an idea as a looping render without disturbing your song, and drag it into any project. Ideas live in an ordinary folder (Documents/MeterForge/Riff Bank to start with, or one you choose, such as a shared folder for your band)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which plug-ins does it support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VST3 plug-ins on Mac and Windows, and Audio Units on Mac. They go on riff tracks as inserts, up to eight per track, which is ideal for amp sims and effects. Plug-ins are checked in a separate helper when scanned, so a faulty one cannot take MeterForge down. The drums play from the built-in kit; to use your own drum plug-in, export MIDI and load it in your DAW."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change the keyboard shortcuts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Open the Hotkeys view, pick a command, press Change and press the key you want. If another command already uses it, you can swap the two, replace it or cancel. Reset all puts the original keys back."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it have a light mode?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Dark is the default, and View > Appearance also offers Light and Match system, which follows your computer and switches live."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it a DAW?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and that is the point. MeterForge is for writing: getting a drum idea and a riff down quickly. When a song is ready, export MIDI (with every meter change and the tempo map) or audio stems and finish it in the DAW you already use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my audio interface work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any audio interface your computer recognises should work. On Windows, MeterForge also supports ASIO drivers for low-latency monitoring through your amp sim."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How will I know what changes between versions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The app has a What's new window (under Help, or beside the version number in the About box) with every version's changes, newest first, and a search box."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>

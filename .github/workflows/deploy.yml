@@ -35,7 +35,7 @@ jobs:
           mkdir dist
           rsync -a ./ dist/ \
             --exclude '.git' --exclude '.github' --exclude 'tools' \
-            --exclude 'README.md' --exclude 'dist' --exclude '.DS_Store'
+            --exclude 'docs' --exclude 'README.md' --exclude 'dist' --exclude '.DS_Store'
           ls -la dist
 
       # Creates the Pages project on the first run; on later runs it already exists and this step is skipped over.
