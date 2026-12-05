@@ -5,6 +5,8 @@
 const MAX_BODY = 2048;          // bytes
 const MAX_PER_HOUR = 5;         // attempts per IP hash per hour
 const HOST_OK = /^(meterforge\.app|www\.meterforge\.app|meterforge\.pages\.dev|[a-z0-9-]+\.meterforge\.pages\.dev|fivestarcam\.github\.io|localhost)$/i;
+const NOTIFY_MAX_PER_HOUR = 20; // owner emails per hour; beyond this sign-ups are still stored, just not emailed
+const PRODUCTION_HOST = "meterforge.app";
 const EMAIL_RE = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
 
 function json(body, status = 200, extra = {}) {
@@ -47,7 +49,50 @@ function truthy(v) {
   return v === true || v === 1 || (typeof v === "string" && ["true", "1", "on", "yes"].includes(v.toLowerCase()));
 }
 
-export async function onRequest({ request, env }) {
+// Emails the owner about a NEW sign-up through the meterforge-mailer Worker (service binding MAILER).
+// Runs after the response is sent (waitUntil) and never throws, so email problems cannot affect visitors.
+// Only production emails by default; previews stay quiet unless NOTIFY_ON_PREVIEW=1 (set by the workflow's test option).
+async function notifyOwner({ request, env }, email, source) {
+  try {
+    if (!env.MAILER) return;
+    const host = new URL(request.url).hostname.toLowerCase();
+    const isProd = host === PRODUCTION_HOST;
+    if (!isProd && env.NOTIFY_ON_PREVIEW !== "1") return;
+
+    // Flood guard: this sign-up is already stored, so the count includes it.
+    const since = new Date(Date.now() - 3600 * 1000).toISOString();
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM subscribers WHERE created_at > ?").bind(since).first();
+    if ((recent?.n ?? 0) > NOTIFY_MAX_PER_HOUR) {
+      console.log("owner email skipped: more than " + NOTIFY_MAX_PER_HOUR + " sign-ups in the last hour");
+      return;
+    }
+    const total = await env.DB.prepare("SELECT COUNT(*) AS n FROM subscribers WHERE unsubscribed_at IS NULL").first();
+
+    const now = new Date();
+    const at = (tz) => new Intl.DateTimeFormat("en-AU", { timeZone: tz, dateStyle: "medium", timeStyle: "short", hour12: false }).format(now);
+    const text = [
+      "Someone just signed up to the MeterForge Get notified list.",
+      "",
+      "Email:  " + email,
+      "Form:   " + (source || "unknown"),
+      "Time:   " + at("Australia/Sydney") + " (Sydney) / " + at("UTC") + " UTC",
+      "Total:  " + (total?.n ?? "?") + " active subscribers",
+    ];
+    if (!isProd) text.push("Host:   " + host + " (preview test)");
+
+    const res = await env.MAILER.fetch("https://mailer/", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ subject: (isProd ? "" : "[preview] ") + "New MeterForge sign-up: " + email, text: text.join("\n") }),
+    });
+    if (!res.ok) console.error("owner email failed", res.status, (await res.text()).slice(0, 200));
+  } catch (err) {
+    console.error("owner email error", err && err.message);
+  }
+}
+
+export async function onRequest(context) {
+  const { request, env } = context;
   if (request.method !== "POST") {
     return json({ ok: false, error: "Method not allowed." }, 405, { allow: "POST" });
   }
@@ -101,6 +146,7 @@ export async function onRequest({ request, env }) {
       "INSERT INTO subscribers (email, source, consent, ip_hash, user_agent) VALUES (?, ?, 1, ?, ?) ON CONFLICT(email) DO NOTHING"
     ).bind(email, source, ipHash, ua).run();
     const added = (res.meta?.changes ?? 0) > 0;
+    if (added) context.waitUntil(notifyOwner(context, email, source));
     return json({ ok: true, status: added ? "added" : "already" });
   } catch (err) {
     console.error("notify failed", err && err.message);

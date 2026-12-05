@@ -159,9 +159,33 @@ not on GitHub Pages.
 
 **Deploys.** `.github/workflows/deploy.yml` creates the database if it is missing, writes
 `wrangler.toml` with the `DB` binding, applies `db/schema.sql` and deploys. The API token
-secret needs both "Cloudflare Pages: Edit" and "D1: Edit". `functions/`, `db/` and `docs/`
+secret needs both "Cloudflare Pages: Edit" and "D1: Edit" (plus "Workers Scripts: Edit" for the owner email, below). `functions/`, `db/` and `docs/`
 are never published as site files. Optional: set a secret `IP_PEPPER` on the Pages project
 to make the IP hashes harder to reverse.
+
+**Email me when someone signs up.** Every NEW sign-up on meterforge.app emails the owner
+(subject `New MeterForge sign-up: <email>`; body has the address, form, time in Sydney and UTC,
+and the running subscriber total, never IP hashes or user agents). Cloudflare Pages Functions cannot
+send email themselves, so a tiny Worker, `meterforge-mailer` (`mailer/index.js`, sends from
+`notify@meterforge.app` via a `send_email` binding), does it and `functions/api/notify.js` calls it
+through a service binding called `MAILER`, after the visitor's response has gone out. An email
+problem is only logged; it never slows or fails a sign-up. Repeat addresses and bots do not email,
+and at most 20 emails go out per hour (extra sign-ups are still stored). Previews stay quiet; only
+meterforge.app emails.
+
+- **One-off setup (Cloudflare):** enable Email Routing on meterforge.app, add and verify the
+  address under Email Routing > Destination addresses, and give the API token the
+  "Workers Scripts: Edit" permission. Then run the deploy workflow (or push).
+- **Not set up yet?** The deploy workflow's "Set up the owner email notification" step prints a
+  notice in the log and skips the mailer; the site and sign-ups deploy and work as before.
+- **Change the address:** edit `NOTIFY_TO` at the top of `.github/workflows/deploy.yml`, verify the
+  new address in Email Routing, and redeploy.
+- **Turn it off:** delete the "Set up the owner email notification" step from the workflow (or
+  remove the `MAILER` binding in the Pages project's Settings > Bindings) and redeploy. To remove
+  the Worker as well, delete `meterforge-mailer` under Workers & Pages.
+- **Test it:** Actions > Deploy to Cloudflare Pages > Run workflow on a branch with "send_test_email"
+  ticked, then sign up once on that branch's preview with a `test+something@example.com` address
+  (subject starts with `[preview]`). Tick "cleanup_test_rows" to remove test rows.
 
 **View it.** Cloudflare dashboard > Storage & Databases > D1 > `meterforge-subscribers` >
 Console, then run `SELECT * FROM subscribers;`.

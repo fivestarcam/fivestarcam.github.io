@@ -16,6 +16,10 @@ on:
         description: "Also delete test sign-ups (test+...@example.com) from the subscribers table"
         type: boolean
         default: false
+      send_test_email:
+        description: "Let this deploy email the owner about sign-ups even on a preview (so you can test: sign up once, expect one email)"
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -28,6 +32,8 @@ permissions:
 env:
   PROJECT_NAME: meterforge   # the Cloudflare Pages project name
   D1_NAME: meterforge-subscribers
+  NOTIFY_TO: fivestarcam@gmail.com   # who is emailed about new sign-ups (must be a verified Email Routing destination)
+  MAILER_NAME: meterforge-mailer
   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
@@ -44,7 +50,7 @@ jobs:
           rsync -a ./ dist/ \
             --exclude '.git' --exclude '.github' --exclude 'tools' \
             --exclude 'README.md' --exclude 'dist' \
-            --exclude 'functions' --exclude 'db' --exclude 'docs' \
+            --exclude 'functions' --exclude 'db' --exclude 'docs' --exclude 'mailer' \
             --exclude 'wrangler.toml' --exclude '.gitignore' --exclude '.DS_Store'
           # Give the stylesheet and scripts a new address on every deploy (?v=<commit>), so a
           # browser that cached an older copy fetches the new one instead of mixing old CSS with new pages.
@@ -87,6 +93,75 @@ jobs:
           EOF
           cat wrangler.toml
           npx --yes wrangler@4 d1 execute "$D1_NAME" --remote --file db/schema.sql || fail "Could not apply db/schema.sql."
+
+      # Owner email on new sign-ups. Pages Functions cannot send email themselves, so a tiny Worker
+      # (mailer/, with a send_email binding) does it and the Function calls it through a service binding.
+      # Needs: Email Routing enabled on meterforge.app, NOTIFY_TO verified as a destination address, and
+      # "Workers Scripts: Edit" on the API token. If any is missing this step only prints a notice and the
+      # site deploys without the binding, so sign-ups keep working (just no email).
+      - name: Set up the owner email notification (skipped if not ready)
+        run: |
+          skip() {
+            echo "::notice title=Owner email notification is OFF::$1 Sign-ups still work; no email will be sent until this is fixed and the site is redeployed."
+            exit 0
+          }
+          API="https://api.cloudflare.com/client/v4"
+          AUTH="Authorization: Bearer ${CLOUDFLARE_API_TOKEN}"
+
+          # Best-effort readiness checks. Unreadable (token lacks permission) is not a reason to skip; only a clear "no" is.
+          curl -s -H "$AUTH" "$API/accounts/${CLOUDFLARE_ACCOUNT_ID}/email/routing/addresses?per_page=50" > addr.json || true
+          python3 - "$NOTIFY_TO" <<'PY' > addr.txt || true
+          import json, sys
+          try:
+              d = json.load(open("addr.json"))
+          except Exception:
+              print("unknown"); sys.exit()
+          if not d.get("success"):
+              print("unknown"); sys.exit()
+          for a in d.get("result", []):
+              if a.get("email", "").lower() == sys.argv[1].lower():
+                  print("verified" if a.get("verified") else "pending"); sys.exit()
+          print("missing")
+          PY
+          ADDR=$(cat addr.txt 2>/dev/null || echo unknown); rm -f addr.json addr.txt
+          echo "Destination address status: $ADDR"
+          [ "$ADDR" = "pending" ] && skip "$NOTIFY_TO is added in Email Routing but not verified yet (click the link in the verification email)."
+          [ "$ADDR" = "missing" ] && skip "$NOTIFY_TO is not a destination address in Cloudflare Email Routing yet (Email > Email Routing > Destination addresses)."
+
+          mkdir -p mailer
+          cat > mailer/wrangler.toml <<EOF
+          name = "${MAILER_NAME}"
+          main = "index.js"
+          compatibility_date = "2025-01-01"
+          workers_dev = false
+          preview_urls = false
+
+          [vars]
+          NOTIFY_TO = "${NOTIFY_TO}"
+
+          [[send_email]]
+          name = "EMAIL"
+          destination_address = "${NOTIFY_TO}"
+          EOF
+          cd mailer
+          if ! npx --yes wrangler@4 deploy > ../mailer-deploy.log 2>&1; then
+            cat ../mailer-deploy.log
+            skip "Could not deploy the ${MAILER_NAME} Worker. Check that Email Routing is enabled on meterforge.app, ${NOTIFY_TO} is verified, and CLOUDFLARE_API_TOKEN has 'Workers Scripts: Edit'."
+          fi
+          cat ../mailer-deploy.log; rm -f ../mailer-deploy.log
+          cd ..
+          cat >> wrangler.toml <<EOF
+
+          [[services]]
+          binding = "MAILER"
+          service = "${MAILER_NAME}"
+          EOF
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.send_test_email }}" = "true" ]; then
+            printf '\n[vars]\nNOTIFY_ON_PREVIEW = "1"\n' >> wrangler.toml
+            echo "Test mode: this deployment will email the owner about sign-ups even on a preview."
+          fi
+          echo "::notice title=Owner email notification is ON::New sign-ups on meterforge.app email ${NOTIFY_TO}."
+          cat wrangler.toml
 
       - name: Delete test sign-ups (manual runs only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.cleanup_test_rows }}
