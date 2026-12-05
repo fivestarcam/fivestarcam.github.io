@@ -1,7 +1,8 @@
 # MeterForge website
 
 The "coming soon" brochure site for MeterForge, served by Cloudflare Pages at
-<https://meterforge.pages.dev/>.
+<https://meterforge.app/> (the production address; `meterforge.pages.dev` and
+`www.meterforge.app` redirect to it through `functions/_middleware.js`).
 
 Plain static HTML, CSS and a little JavaScript. No build step, no framework and no
 dependencies: edit a file, refresh the browser, push.
@@ -123,7 +124,7 @@ tools/set-base-url.py   changes the site address everywhere (below)
 
 ### The site address (one place to change)
 
-The canonical address is `https://meterforge.pages.dev`. It appears in `index.html`,
+The canonical (production) address is `https://meterforge.app`. It appears in `index.html`,
 `privacy.html`, `robots.txt`, `sitemap.xml` and `early.js`. When a custom domain is
 ready, change it everywhere with one command from this folder:
 
@@ -131,8 +132,9 @@ ready, change it everywhere with one command from this folder:
 python3 tools/set-base-url.py https://meterforge.com
 ```
 
-Then add the old address (`meterforge.pages.dev`) to `OLD_HOSTS` in `early.js` so it
-forwards to the new one (previews use other hostnames, so they are not affected),
+Then add the old address to `REDIRECT_HOSTS` in `functions/_middleware.js` so it
+forwards to the new one (previews use other hostnames, so they are not affected) and to
+`HOST_OK` in `functions/api/notify.js`,
 review with `git diff`, and push. Steps for attaching the domain are in `docs/seo.md`.
 
 ### The old github.io address
@@ -152,7 +154,7 @@ honeypot field), limits each visitor to 5 attempts an hour and saves the address
 database called `meterforge-subscribers`. Repeat sign-ups are ignored. The table
 `subscribers` holds email, created_at, source (which form), consent, a hashed IP, a
 truncated user agent and `unsubscribed_at` (blank while subscribed). The schema is
-`db/schema.sql`. It only works on Cloudflare Pages (meterforge.pages.dev and previews),
+`db/schema.sql`. It only works on Cloudflare Pages (meterforge.app and previews),
 not on GitHub Pages.
 
 **Deploys.** `.github/workflows/deploy.yml` creates the database if it is missing, writes

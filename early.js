@@ -4,7 +4,7 @@
       in OLD_HOSTS are redirected, so the live site and every preview stay put.
       tools/set-base-url.py keeps SITE in step with the canonical address. */
 (function () {
-  var SITE = "https://meterforge.pages.dev";
+  var SITE = "https://meterforge.app";
   var OLD_HOSTS = ["fivestarcam.github.io"];
   document.documentElement.classList.add("js");
   if (OLD_HOSTS.indexOf(location.hostname) !== -1) {

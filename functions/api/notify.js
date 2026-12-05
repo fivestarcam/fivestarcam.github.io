@@ -4,7 +4,7 @@
 
 const MAX_BODY = 2048;          // bytes
 const MAX_PER_HOUR = 5;         // attempts per IP hash per hour
-const HOST_OK = /^(meterforge\.pages\.dev|[a-z0-9-]+\.meterforge\.pages\.dev|fivestarcam\.github\.io|localhost)$/i;
+const HOST_OK = /^(meterforge\.app|www\.meterforge\.app|meterforge\.pages\.dev|[a-z0-9-]+\.meterforge\.pages\.dev|fivestarcam\.github\.io|localhost)$/i;
 const EMAIL_RE = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
 
 function json(body, status = 200, extra = {}) {

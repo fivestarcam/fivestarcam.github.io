@@ -2,21 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://meterforge.pages.dev/</loc>
+    <loc>https://meterforge.app/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://meterforge.pages.dev/assets/img/hero.webp</image:loc></image:image>
-    <image:image><image:loc>https://meterforge.pages.dev/assets/img/meters.webp</image:loc></image:image>
-    <image:image><image:loc>https://meterforge.pages.dev/assets/img/cycles.webp</image:loc></image:image>
-    <image:image><image:loc>https://meterforge.pages.dev/assets/img/circle.webp</image:loc></image:image>
-    <image:image><image:loc>https://meterforge.pages.dev/assets/img/seed.webp</image:loc></image:image>
-    <image:image><image:loc>https://meterforge.pages.dev/assets/img/riffs.webp</image:loc></image:image>
-    <image:image><image:loc>https://meterforge.pages.dev/assets/img/bank.webp</image:loc></image:image>
-    <image:image><image:loc>https://meterforge.pages.dev/assets/img/mixer.webp</image:loc></image:image>
+    <image:image><image:loc>https://meterforge.app/assets/img/hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://meterforge.app/assets/img/meters.webp</image:loc></image:image>
+    <image:image><image:loc>https://meterforge.app/assets/img/cycles.webp</image:loc></image:image>
+    <image:image><image:loc>https://meterforge.app/assets/img/circle.webp</image:loc></image:image>
+    <image:image><image:loc>https://meterforge.app/assets/img/seed.webp</image:loc></image:image>
+    <image:image><image:loc>https://meterforge.app/assets/img/riffs.webp</image:loc></image:image>
+    <image:image><image:loc>https://meterforge.app/assets/img/bank.webp</image:loc></image:image>
+    <image:image><image:loc>https://meterforge.app/assets/img/mixer.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://meterforge.pages.dev/privacy</loc>
+    <loc>https://meterforge.app/privacy</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>
