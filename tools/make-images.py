@@ -50,26 +50,34 @@ SHOTS = {
 # Every image becomes up to four files, so each visitor gets the one that suits them:
 #   <name>.webp          desktop, dark         <name>-light.webp          desktop, light
 #   <name>-m.webp        phone crop, dark      <name>-m-light.webp        phone crop, light
-# The phone crops are tighter, zoomed-in parts of the same screen so the text stays readable at
-# 360-430 px wide. The page picks between them with <picture> (see index.html).
+# The phone crops are wider parts of the same screen (see PHONE_MAX_W below). The page picks between them with <picture> (see index.html).
 #
 # name -> dict(shot, box = crop (left, top, right, bottom) or None, widths = output widths,
 #              phone = crop box for the phone version, or a list of boxes stacked top to bottom, or None)
+# Phone crops are wide on purpose: each keeps the whole area a feature section talks about (lane names,
+# headers, the controls above and beside it) and is scaled down to at most PHONE_MAX_W pixels wide.
+# Where the full screenshot already reads at phone width (or cannot be cropped without losing the point),
+# phone is None and the page uses the desktop file; tap-to-enlarge shows the detail.
+PHONE_MAX_W = 760
 IMAGES = {
-    "hero":    dict(shot="song", box=None, widths=[1440, 960], phone=(190, 56, 630, 400)),
+    # most of the window: transport, arrangement, both riff tracks, Seed row and the step grid (circle view cropped)
+    "hero":    dict(shot="song", box=None, widths=[1440, 960], phone=(0, 0, 1100, 860)),
     "meters":  dict(shot="meter", box=(352, 72, 800, 528), widths=[448], phone=None),
-    "cycles":  dict(shot="cycle", box=(0, 366, 1440, 884), widths=[1200], phone=(1098, 366, 1440, 740)),
+    # bar header, the 23-step cycle lane and the drum lanes, with the Seed row above
+    "cycles":  dict(shot="cycle", box=(0, 366, 1440, 884), widths=[1200], phone=(0, 282, 1100, 620)),
     "circle":  dict(shot="groove78", box=(1098, 368, 1440, 884), widths=[342], phone=None),
-    "seed":    dict(shot="groove78", box=(0, 282, 1094, 620), widths=[1094], phone=(0, 326, 440, 606)),
-    "riffs":   dict(shot="song", box=(0, 56, 1440, 400), widths=[1200], phone=(150, 196, 590, 400)),
-    "bank":    dict(shot="bank", box=(0, 0, 1440, 920), widths=[1200], phone=(1042, 56, 1440, 500)),
-    "tempo":   dict(shot="tempo", box=(0, 56, 1440, 200), widths=[1200], phone=(200, 56, 700, 200)),
-    # the mixer's riff strips and master, with the middle of the faders cut out
-    "mixer":   dict(shot="mixer", box=(0, 56, 1440, 885), widths=[1000],
-                    phone=[(930, 92, 1440, 420), (930, 846, 1440, 885)]),
-    "export":  dict(shot="export", box=(416, 206, 1026, 476), widths=[610], phone=(416, 206, 846, 476)),
+    # Seed row (button, style menu, density) plus lane names and the first two bars of the grid
+    "seed":    dict(shot="groove78", box=(0, 282, 1094, 620), widths=[1094], phone=(0, 282, 800, 620)),
+    # section strip, tempo lane and both riff tracks with their headers and clips
+    "riffs":   dict(shot="song", box=(0, 56, 1440, 400), widths=[1200], phone=(0, 56, 860, 400)),
+    # the whole Riff bank panel, header to Insert button
+    "bank":    dict(shot="bank", box=(0, 0, 1440, 920), widths=[1200], phone=(1036, 56, 1440, 920)),
+    "tempo":   dict(shot="tempo", box=(0, 56, 1440, 200), widths=[1200], phone=(0, 56, 1100, 200)),
+    # the whole mixer is used at phone width too (a cut-down mixer hides the point)
+    "mixer":   dict(shot="mixer", box=(0, 56, 1440, 885), widths=[1000], phone=None),
+    "export":  dict(shot="export", box=(416, 206, 1026, 476), widths=[610], phone=None),
     "starter": dict(shot="newsong", box=(312, 402, 788, 848), widths=[476], phone=None),
-    "hotkeys": dict(shot="hotkeys", box=(20, 14, 1081, 626), widths=[1000], phone=(300, 232, 780, 424)),
+    "hotkeys": dict(shot="hotkeys", box=(20, 14, 1081, 626), widths=[1000], phone=None),
     "seedmenu": dict(shot="seedmenu", box=None, widths=[320], phone=None),
 }
 
@@ -127,7 +135,10 @@ def build_screens():
             ph = spec["phone"]
             if ph:
                 boxes = ph if isinstance(ph, list) else [ph]
-                save_webp(stacked([full.crop(b) for b in boxes]), IMG / f"{name}-m{tail}.webp")
+                pim = stacked([full.crop(b) for b in boxes])
+                if pim.width > PHONE_MAX_W:
+                    pim = resized(pim, PHONE_MAX_W)
+                save_webp(pim, IMG / f"{name}-m{tail}.webp")
 
 
 def icon_square(size, background=None):

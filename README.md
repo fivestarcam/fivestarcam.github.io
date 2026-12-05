@@ -24,7 +24,7 @@ logo.png            the old icon file, kept so existing links to it keep working
 assets/
   img/              screenshots (WebP) and og-image.jpg, the social-share picture. Each is up to four
                     files: name.webp (desktop, dark), name-light.webp, and name-m.webp / name-m-light.webp
-                    (tighter phone crops)
+                    (wider phone crops where a crop helps)
   icons/            favicon, Apple touch icon, app icons and logo sizes
 tools/
   make-images.py    optional: rebuilds the screenshots and icons from the app
