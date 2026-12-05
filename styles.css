@@ -544,3 +544,7 @@ html.menu-open .site-header { background: var(--bg); }
 @media (max-width: 640px) {
   .shot-menu { display: none; }
 }
+
+/* Expected price under the sign-up heading */
+.price-note { margin-top: 6px; color: var(--text-dim); }
+.price-note strong { color: var(--accent); font-weight: 700; }
