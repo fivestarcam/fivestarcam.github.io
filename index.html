@@ -3,48 +3,398 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MeterForge: a drum programmer for odd meters</title>
-<meta name="description" content="MeterForge is a drum writing tool for metal, djent, thall and odd-meter rhythms, for Mac and Windows.">
-<style>
-  :root { color-scheme: light dark; --bg:#fff; --fg:#1b1d24; --dim:#5d6270; --accent:#e8501a; --line:#e3e5ea; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#14161b; --fg:#e6e8ee; --dim:#9aa0ae; --line:#2a2d36; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
-  img.logo { width: 96px; height: 96px; border-radius: 22px; }
-  h1 { font-size: 2.2rem; margin: 16px 0 4px; }
-  h2 { margin-top: 2.2rem; font-size: 1.25rem; }
-  p.lead { font-size: 1.15rem; color: var(--dim); margin-top: 0; }
-  ul { padding-left: 1.2rem; }
-  a { color: var(--accent); }
-  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--dim); font-size: .9rem; }
-</style>
+<title>MeterForge: odd-meter drum programmer for Mac and Windows (coming soon)</title>
+<meta name="description" content="MeterForge is a drum programmer for writing metal, djent and odd-meter drum parts. Odd meters and groupings, polymetric cycles, seed ideas, riff recording with amp sims, and MIDI and audio export. Coming soon for macOS and Windows.">
+<meta name="author" content="Cameron Macdonald">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://fivestarcam.github.io/">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfcfd" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeterForge">
+<meta property="og:locale" content="en_AU">
+<meta property="og:url" content="https://fivestarcam.github.io/">
+<meta property="og:title" content="MeterForge: odd-meter drum programmer, coming soon">
+<meta property="og:description" content="Write drum parts in 7/8, 13/16 and beyond. Seed ideas, polymetric cycles, record your riff over the drums and export. Coming soon for macOS and Windows.">
+<meta property="og:image" content="https://fivestarcam.github.io/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The MeterForge icon and name beside a screenshot of the app's drum grid and riff tracks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MeterForge: odd-meter drum programmer, coming soon">
+<meta name="twitter:description" content="Write drum parts in 7/8, 13/16 and beyond. Coming soon for macOS and Windows.">
+<meta name="twitter:image" content="https://fivestarcam.github.io/assets/img/og-image.jpg">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="image" href="assets/img/hero.webp" imagesrcset="assets/img/hero-960.webp 960w, assets/img/hero.webp 1440w" imagesizes="(min-width: 1180px) 1100px, 94vw" type="image/webp">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="main.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MeterForge",
+  "url": "https://fivestarcam.github.io/",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Drum programmer",
+  "operatingSystem": "macOS, Windows",
+  "description": "A drum programmer for writing metal, djent and odd-meter drum parts.",
+  "image": "https://fivestarcam.github.io/assets/img/hero.webp",
+  "author": { "@type": "Person", "name": "Cameron Macdonald" }
+}
+</script>
 </head>
 <body>
-<main>
-  <img class="logo" src="logo.png" alt="MeterForge icon">
-  <h1>MeterForge</h1>
-  <p class="lead">A drum programmer for writing riffs in odd meters, for Mac and Windows.</p>
+<a class="skip-link" href="#main">Skip to content</a>
 
-  <p>MeterForge is for writing drum parts for metal, djent, thall and polyrhythmic music, without fighting a piano roll. Put a bar in 7/8 or 23/16, group it 2+2+3, and paint hits on a grid that makes sense for the meter.</p>
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="MeterForge home">
+      <img src="assets/icons/logo-96.png" width="36" height="36" alt="">
+      <span>MeterForge</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#styles">Styles</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-small" href="#notify">Get notified</a>
+  </div>
+</header>
 
-  <h2>What it does</h2>
-  <ul>
-    <li>Odd-meter bars with beat groupings, tuplets inside a bar, and phrases that loop across bar lines ("cycles").</li>
-    <li>A circle view and Euclidean generator for polyrhythms.</li>
-    <li>One-press "Seed idea" and "Random bar" patterns in dozens of metal styles, to get past a blank page.</li>
-    <li>Record a riff or two over the drums, edit and crossfade the takes, and mix everything in one place.</li>
-    <li>Tempo changes and ramps through a song.</li>
-    <li>Export to MIDI, WAV and MP3, with loudness settings for streaming.</li>
-    <li>Share a song from inside the app, including to your own Google Drive.</li>
-  </ul>
+<main id="main">
 
-  <h2>Contact</h2>
-  <p>Questions or bug reports: <a href="mailto:fivestarcam@gmail.com">fivestarcam@gmail.com</a>.</p>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-copy">
+      <p class="status"><span class="status-dot" aria-hidden="true"></span>Coming soon for macOS and Windows</p>
+      <h1 id="hero-title">Drum parts in <span class="accent">7/8</span>, <span class="cyan">13/16</span> and every meter in between.</h1>
+      <p class="lead">MeterForge is a drum programmer for writing metal, djent and odd-meter music. Pick a meter, seed or paint a groove, record your riff over it and export it to your DAW.</p>
 
-  <h2>Privacy</h2>
-  <p>MeterForge keeps your music on your own computer. Read the <a href="privacy.html">privacy policy</a>.</p>
+      <form class="notify-form" data-notify novalidate>
+        <label class="sr-only" for="hero-email">Email address</label>
+        <input id="hero-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Get notified</button>
+        <p class="form-note" data-note role="status" aria-live="polite">One email when it is ready to download. No spam.</p>
+      </form>
+      <noscript><p class="form-note">To join the launch list, email <a href="mailto:fivestarcam@gmail.com?subject=Notify%20me%20when%20MeterForge%20launches">fivestarcam@gmail.com</a>.</p></noscript>
 
-  <footer>&copy; 2026 Cameron Macdonald. MeterForge is a drum writing tool; it is not affiliated with Google, Apple, Microsoft or Steinberg.</footer>
+      <ul class="lcd" aria-label="At a glance">
+        <li><span class="lcd-label">Meter</span><span class="lcd-value cyan">7/8</span><span class="lcd-sub">2+2+3</span></li>
+        <li><span class="lcd-label">Tempo</span><span class="lcd-value accent">140</span><span class="lcd-sub">BPM</span></li>
+        <li><span class="lcd-label">Cycle</span><span class="lcd-value green">23</span><span class="lcd-sub">steps</span></li>
+        <li><span class="lcd-label">Seed</span><span class="lcd-value amber">21</span><span class="lcd-sub">styles</span></li>
+      </ul>
+    </div>
+
+    <div class="container hero-shot">
+      <figure class="window">
+        <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><em>MeterForge</em></div>
+        <picture>
+          <img src="assets/img/hero.webp" srcset="assets/img/hero-960.webp 960w, assets/img/hero.webp 1440w" sizes="(min-width: 1180px) 1100px, 94vw" width="1440" height="920" fetchpriority="high"
+               alt="The MeterForge window: a song with a Thall Groove section in 4/4 and an Odd Riff section in 7/8, 5/8 and 13/16, a tempo lane ramping from 160 to 128 BPM, two recorded riff tracks, the drum step grid and the circle view.">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Meter ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>4/4</span><span>7/8 <i>2+2+3</i></span><span>5/4 <i>3+2</i></span><span>9/8 <i>2+2+2+3</i></span><span>11/8 <i>3+3+3+2</i></span><span>13/16 <i>3+3+3+4</i></span><span>15/16</span><span>17/16</span><span>23/16 <i>4+4+4+4+4+3</i></span><span>6/8</span><span>5/8</span>
+      <span>4/4</span><span>7/8 <i>2+2+3</i></span><span>5/4 <i>3+2</i></span><span>9/8 <i>2+2+2+3</i></span><span>11/8 <i>3+3+3+2</i></span><span>13/16 <i>3+3+3+4</i></span><span>15/16</span><span>17/16</span><span>23/16 <i>4+4+4+4+4+3</i></span><span>6/8</span><span>5/8</span>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section id="features" class="section" aria-labelledby="features-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Features</p>
+        <h2 id="features-title">Built for the bars you have to count</h2>
+        <p>MeterForge is a writing tool, not a DAW. Everything is set up to get an odd-meter idea down fast, hear it loop, and play your riff over it before it slips away.</p>
+      </header>
+
+      <article class="feature reveal">
+        <div class="feature-text">
+          <p class="tag cyan">Meters and groupings</p>
+          <h3>Any meter, felt your way</h3>
+          <p>Every bar has its own meter and its own grouping. Play 7/8 as 2+2+3 or 3+2+2, 13/16 as 3+3+3+4, or type anything up to 64 steps. The grid lines, the click, the circle view and the seed generator all follow the grouping, so the bar feels the way you count it.</p>
+          <ul class="ticks">
+            <li>Presets from 4/4 to 23/16, with suggested groupings</li>
+            <li>Drag the group dividers to move the accent</li>
+            <li>Roll a random meter: Tame, Wild or Mad</li>
+            <li>Tuplets inside a bar: triplets, quintuplets, 3:2</li>
+          </ul>
+        </div>
+        <figure class="shot shot-narrow">
+          <img src="assets/img/meters.webp" width="448" height="456" loading="lazy" decoding="async"
+               alt="The meter pop-over with presets from 4/4 to 23/16, random meter options, a numerator and denominator picker, and a 7/8 bar grouped 3+2+2.">
+        </figure>
+      </article>
+
+      <article class="feature feature-wide reveal">
+        <div class="feature-text">
+          <div>
+            <p class="tag green">Cycles</p>
+            <h3>Phrases that ignore the bar line</h3>
+            <p>A cycle loops on its own length, like a 23-step kick pattern over 4/4 hats and snare. It drifts against the bars and only lines up again 23 bars later. Green markers show every restart, the footer tells you in plain words where it realigns, and Bake to bars writes it in as normal hits when you are done.</p>
+          </div>
+          <ul class="ticks">
+            <li>Any length from 1 to 128 steps, on straight or triplet grids</li>
+            <li>Several cycles per section, each on or off</li>
+            <li>Included in MIDI and audio exports</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img src="assets/img/cycles.webp" width="1200" height="432" loading="lazy" decoding="async"
+               alt="A 23-step kick cycle open over four 4/4 bars, with green restart markers in bars 1, 2 and 3 and the cycle drawn as a 23-point circle.">
+        </figure>
+      </article>
+
+      <article class="feature feature-flip reveal">
+        <div class="feature-text">
+          <p class="tag accent">Circle view and Euclidean</p>
+          <h3>See the groove as a shape</h3>
+          <p>The circle view draws a bar like a clock face, with each drum on its own ring and its hits joined into a polygon. A 7/8 bar grouped 2+2+3 shows three arcs round a seven-sided figure. Underneath, the Euclidean generator spreads any number of hits as evenly as the steps allow. Set the hits, turn Rotate, and hear the accent move.</p>
+          <ul class="ticks">
+            <li>Click a node to add or remove a hit</li>
+            <li>Bar, Cycle and whole-Section views</li>
+            <li>Euclidean patterns apply live while it plays</li>
+          </ul>
+        </div>
+        <figure class="shot shot-narrow">
+          <img src="assets/img/circle.webp" width="342" height="516" loading="lazy" decoding="async"
+               alt="The circle view of a 7/8 bar grouped 2+2+3, with kick, snare, hi-hat and crash rings, above the Euclidean card set to three kick hits over 14 steps.">
+        </figure>
+      </article>
+
+      <article class="feature feature-wide reveal">
+        <div class="feature-text">
+          <div>
+            <p class="tag amber">Seed ideas</p>
+            <h3>Stuck? Seed an idea</h3>
+            <p>Press G and Seed idea writes a drum part that fits the meter and grouping of the bars you picked, so it works in 13/16 as well as 4/4. Choose a style, set the density, add a matching cymbal part, and reroll until something bites. Keep the bars you like and reroll the rest. Every seed is one undo.</p>
+          </div>
+          <ul class="ticks">
+            <li>21 styles, from djent and thall to blast beats and d-beat</li>
+            <li>Phrases with variation and fills, not one bar on repeat</li>
+            <li>Optionally sets a tempo that suits the style</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img src="assets/img/seed.webp" width="1094" height="338" loading="lazy" decoding="async"
+               alt="The Seed idea button with a style menu, density slider and cymbals option above four 7/8 bars of crash, hi-hat, snare and kick.">
+        </figure>
+      </article>
+
+      <article class="feature feature-wide reveal">
+        <div class="feature-text">
+          <div>
+            <p class="tag pink">Riff tracks and plug-ins</p>
+            <h3>Record the riff over the drums</h3>
+            <p>Plug in a guitar or bass, loop a few bars and record. Every pass round the loop is kept as its own take, with a one-bar count-in in the meter you start on. Slice, move and crossfade the clips, then put your amp sim on the track. Your take is recorded clean, so you can change the tone any time, even on an old idea.</p>
+          </div>
+          <ul class="ticks">
+            <li>Up to eight riff tracks, or import audio</li>
+            <li>VST3 plug-ins, plus Audio Units on Mac, up to eight per track</li>
+            <li>Audio can follow the bars when you move or repeat them</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img src="assets/img/riffs.webp" width="1200" height="287" loading="lazy" decoding="async"
+               alt="The arrangement strip with two sections, a tempo lane with a ramp from 160 to 128 BPM, and two riff tracks holding recorded guitar and bass clips with a crossfade.">
+        </figure>
+      </article>
+
+      <h3 class="subhead reveal">And the rest of the toolkit</h3>
+      <div class="card-grid">
+        <article class="card card-wide reveal">
+          <img src="assets/img/tempo.webp" width="1200" height="120" loading="lazy" decoding="async"
+               alt="The tempo lane: 120 BPM, a ramp up to 180, a drop to 100, then 150 and 120.">
+          <h4>Tempo changes and ramps</h4>
+          <p>Change tempo at any bar, or type 140&gt;180 for an accelerando. Ramps can be straight, ease in, ease out or an S-curve, from 20 to 400 BPM, and the tempo map comes with your MIDI export.</p>
+        </article>
+        <article class="card reveal">
+          <img src="assets/img/mixer.webp" width="1000" height="576" loading="lazy" decoding="async"
+               alt="The full-screen mixer: thirteen drum strips, a Drums bus, two riff strips, a Riffs bus and the Master strip with loudness meters.">
+          <h4>A mixer that stays out of the way</h4>
+          <p>A drawer that slides up while you keep editing. Thirteen drum strips, Drums and Riffs buses for balancing the kit against the guitar, and master meters with LUFS loudness and true peak.</p>
+        </article>
+        <article class="card reveal">
+          <img src="assets/img/export.webp" width="610" height="270" loading="lazy" decoding="async"
+               alt="The audio export dialog: full mix, whole song, 24-bit WAV at 48 kHz, normalised to the streaming target of minus 14 LUFS with a minus 1 dBTP ceiling.">
+          <h4>Export that lands right</h4>
+          <p>MIDI with every meter change, the tempo map and section markers. WAV or MP3 as a full mix, drums only, riffs only or stems, levelled for streaming. Or a project file with every track, so a bandmate can keep recording.</p>
+        </article>
+        <article class="card reveal">
+          <img src="assets/img/starter.webp" width="476" height="446" loading="lazy" decoding="async"
+               alt="The Start with a shape card offering a 7/8 groove, 23 over 4, a thall breakdown or a blank song.">
+          <h4>Start with a shape</h4>
+          <p>A new song offers a 7/8 groove, a 23-step kick cycle over 4/4 or a thall breakdown, so you hear what the app can do in one click. Or start blank and paint.</p>
+        </article>
+      </div>
+
+      <ul class="mini-grid" aria-label="More features">
+        <li class="reveal"><h4>Edit while it plays</h4><p>Paint, seed and rearrange with the loop running. You hear each change on the next pass.</p></li>
+        <li class="reveal"><h4>A real drum kit</h4><p>A built-in sampled kit across 13 lanes: kick, snare, four toms, hats, ride, bell, china and two crashes. Accents and ghost notes included.</p></li>
+        <li class="reveal"><h4>Light and dark</h4><p>Dark by default, a designed light look, or match the system and switch with it.</p></li>
+        <li class="reveal"><h4>Low latency on Windows</h4><p>ASIO driver support, so you can play through your amp sim without the lag.</p></li>
+        <li class="reveal"><h4>Autosave and recovery</h4><p>Your song is saved in the background every couple of minutes, and unsaved work is offered back after a crash.</p></li>
+        <li class="reveal"><h4>Help built in</h4><p>A searchable guide with a five-minute Getting started walkthrough, musical examples, and a Hotkeys view for every shortcut.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="section section-alt" aria-labelledby="how-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">From blank page to riff in four moves</h2>
+      </header>
+      <ol class="steps">
+        <li class="reveal">
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Pick a meter</h3>
+          <p>Choose a meter and how it is felt: 7/8 as 2+2+3, 13/16 as 3+3+3+4. Or roll a random one and see what happens.</p>
+        </li>
+        <li class="reveal">
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>Seed or paint a groove</h3>
+          <p>Paint hits on the grid, accents and ghosts included, or press G to seed an idea in your style. Add a cycle for that drifting polymetric feel.</p>
+        </li>
+        <li class="reveal">
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Record a riff over it</h3>
+          <p>Arm a riff track, loop the bars and play. Every pass is kept as a take, and your amp sim is on the track while you play.</p>
+        </li>
+        <li class="reveal">
+          <span class="step-num" aria-hidden="true">04</span>
+          <h3>Export</h3>
+          <p>Send MIDI to your DAW or drum plug-in, bounce a WAV or MP3 for the band, or hand over the whole project.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Styles -->
+  <section id="styles" class="section" aria-labelledby="styles-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Seed styles</p>
+        <h2 id="styles-title">21 ways to get past a blank page</h2>
+        <p>Each style writes for the meter in front of it, so a gallop in 7/8 is still a gallop. Pick Any for a random metal style.</p>
+      </header>
+      <div class="styles reveal">
+        <h3 class="styles-label">Metal</h3>
+        <ul class="chips">
+          <li>Djent</li><li>Thall</li><li>Blast beat</li><li>Gallop</li><li>D-beat / Skank</li><li>Half-time</li><li>Double kick</li><li>Breakdown</li><li>Groove</li>
+        </ul>
+        <h3 class="styles-label">Super tech</h3>
+        <ul class="chips chips-cyan">
+          <li>Frontier</li><li>Dillinger escape plan</li><li>Five star prison cell</li>
+        </ul>
+        <h3 class="styles-label">Tributes and crossovers</h3>
+        <ul class="chips chips-violet">
+          <li>Meshuggah</li><li>Tool</li><li>Every time I die</li><li>Stoner desert prog (Elder)</li><li>Post (Cult of Luna, Isis, Neurosis)</li><li>The Police</li><li>Blood sugar era chilli peppers</li><li>Hip hop (clipping)</li><li>Cypress hill</li>
+        </ul>
+        <p class="fine">Band names describe a musical style only. MeterForge is not affiliated with or endorsed by any of these artists.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notify -->
+  <section id="notify" class="section cta" aria-labelledby="notify-title">
+    <div class="container cta-inner reveal">
+      <img src="assets/icons/logo-256.png" width="112" height="112" alt="" class="cta-logo">
+      <h2 id="notify-title">Be first to hear it</h2>
+      <p>MeterForge is in testing now. Leave your email and you will get one message when it is ready for Mac and Windows.</p>
+      <form class="notify-form notify-form-center" data-notify novalidate>
+        <label class="sr-only" for="cta-email">Email address</label>
+        <input id="cta-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Get notified</button>
+        <p class="form-note" data-note role="status" aria-live="polite">Your email is used only to tell you about MeterForge. See the <a href="privacy.html">privacy policy</a>.</p>
+      </form>
+      <noscript><p class="form-note">To join the launch list, email <a href="mailto:fivestarcam@gmail.com?subject=Notify%20me%20when%20MeterForge%20launches">fivestarcam@gmail.com</a>.</p></noscript>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section section-alt" aria-labelledby="faq-title">
+    <div class="container container-narrow">
+      <header class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions</h2>
+      </header>
+      <div class="faq">
+        <details>
+          <summary>When is MeterForge out?</summary>
+          <p>Soon. It is being tested now. Join the list above and you will get one email when it is ready to download.</p>
+        </details>
+        <details>
+          <summary>How much will it cost?</summary>
+          <p>The price will be announced at launch.</p>
+        </details>
+        <details>
+          <summary>Which computers does it run on?</summary>
+          <p>macOS 12 (Monterey) or later, and Windows. The drum sounds are built in, so you need nothing else to start writing. An audio interface is only needed to record a riff.</p>
+        </details>
+        <details>
+          <summary>Does it need the internet?</summary>
+          <p>No. MeterForge works completely offline. There is no account, no sign-in and no tracking, and your songs never leave your computer unless you export them and send them yourself.</p>
+        </details>
+        <details>
+          <summary>Which plug-ins does it support?</summary>
+          <p>VST3 plug-ins on Mac and Windows, and Audio Units on Mac. They go on riff tracks as inserts, up to eight per track, which is ideal for amp sims and effects. Plug-ins are checked in a separate helper when scanned, so a faulty one cannot take MeterForge down. The drums play from the built-in kit; to use your own drum plug-in, export MIDI and load it in your DAW.</p>
+        </details>
+        <details>
+          <summary>Is it a DAW?</summary>
+          <p>No, and that is the point. MeterForge is for writing: getting a drum idea and a riff down quickly. When a song is ready, export MIDI (with every meter change and the tempo map) or audio stems and finish it in the DAW you already use.</p>
+        </details>
+        <details>
+          <summary>Will my audio interface work?</summary>
+          <p>Any audio interface your computer recognises should work. On Windows, MeterForge also supports ASIO drivers for low-latency monitoring through your amp sim.</p>
+        </details>
+        <details>
+          <summary>What is coming after launch?</summary>
+          <p>Plenty. Next on the list is a bank for your riffs and ideas, so you can save a section from one song and pull it into another.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="assets/icons/logo-96.png" width="32" height="32" alt="">
+      <span>MeterForge</span>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="mailto:fivestarcam@gmail.com">Contact</a></li>
+        <li><a href="#main">Back to top</a></li>
+      </ul>
+    </nav>
+    <p class="copyright">&copy; 2026 Cameron Macdonald. All rights reserved.</p>
+    <p class="fine">VST is a trademark of Steinberg Media Technologies GmbH. ASIO is a registered trademark of Steinberg Media Technologies GmbH. Audio Units, Mac and macOS are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. MeterForge is not affiliated with any of these companies.</p>
+  </div>
+</footer>
 </body>
 </html>

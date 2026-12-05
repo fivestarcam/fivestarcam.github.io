@@ -1,0 +1,14 @@
+{
+  "name": "MeterForge",
+  "short_name": "MeterForge",
+  "description": "A drum programmer for metal, djent and odd-meter music. Coming soon for macOS and Windows.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1013",
+  "theme_color": "#0f1013",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "assets/icons/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "assets/icons/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+  ]
+}

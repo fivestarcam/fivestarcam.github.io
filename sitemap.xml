@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://fivestarcam.github.io/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://fivestarcam.github.io/assets/img/hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://fivestarcam.github.io/assets/img/meters.webp</image:loc></image:image>
+    <image:image><image:loc>https://fivestarcam.github.io/assets/img/cycles.webp</image:loc></image:image>
+    <image:image><image:loc>https://fivestarcam.github.io/assets/img/circle.webp</image:loc></image:image>
+    <image:image><image:loc>https://fivestarcam.github.io/assets/img/seed.webp</image:loc></image:image>
+    <image:image><image:loc>https://fivestarcam.github.io/assets/img/riffs.webp</image:loc></image:image>
+    <image:image><image:loc>https://fivestarcam.github.io/assets/img/mixer.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://fivestarcam.github.io/privacy.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
