@@ -186,6 +186,9 @@ html.menu-open .site-header { background: var(--bg); }
 .form-note { grid-column: 1 / -1; margin: 4px 0 0; font-size: 0.95rem; color: var(--text-dim); }
 .form-note.is-ok { color: var(--green); font-weight: 600; }
 .form-note.is-error { color: var(--accent); font-weight: 600; }
+.form-status:empty { margin: 0; }
+.ts-slot { grid-column: 1 / -1; }
+.ts-slot:empty { display: none; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* LCD readout, like the app's transport bar */

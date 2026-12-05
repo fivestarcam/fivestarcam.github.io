@@ -60,12 +60,18 @@ def parse_rows(response):
     return (response.get("result") or [{}])[0].get("results") or []
 
 
+def safe_cell(v):
+    """Stop spreadsheet formulas: a cell starting with = + - @ or a tab/CR gets a leading apostrophe."""
+    v = "" if v is None else str(v)
+    return "'" + v if v[:1] in ("=", "+", "-", "@", "\t", "\r") else v
+
+
 def write_csv(rows, path, cols):
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(cols)
         for r in rows:
-            w.writerow([r.get(c, "") if r.get(c) is not None else "" for c in cols])
+            w.writerow([safe_cell(r.get(c)) for c in cols])
 
 
 def inside_repo(path):

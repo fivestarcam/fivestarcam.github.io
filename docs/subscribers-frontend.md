@@ -17,7 +17,7 @@ Responses (JSON):
 | 200 | `{ok:true,status:"already"}` | "You are already on the list. Nothing more to do." (treat as success) |
 | 400 | `{ok:false,error}` | show `error` (invalid email or missing consent) |
 | 429 | `{ok:false,error}` | "Too many attempts. Please try again in a little while." |
-| 403, 413, 5xx, network error | | "That did not go through. Please try again, or email fivestarcam@gmail.com." |
+| 403, 413, 5xx, network error | | "That did not go through. Please try again, or email meterforge@gmail.com." |
 
 ## index.html (both forms)
 
@@ -82,7 +82,7 @@ The `<noscript>` mailto fallback stays as is. The API only works on Cloudflare P
 Replace the notifyEndpoint comment and the launch-list paragraph with:
 
 ```html
-<p>If you join the launch list, we store your email address, the date and time, which form you used, a one-way scrambled (hashed) form of your IP address and the first part of your browser's user agent text. The IP hash is used only to limit repeated sign-ups and cannot be turned back into your address. The list is kept in a database at Cloudflare, which also hosts this site and handles requests to it. We use your email address only to send you news about MeterForge, starting with one message when it is ready to download, and never sell or share it. Every email will include a way to unsubscribe. To be removed or to see what we hold, email <a href="mailto:fivestarcam@gmail.com">fivestarcam@gmail.com</a> and we will delete your details.</p>
+<p>If you join the launch list, we store your email address, the date and time, and which form you used. We do not store your IP address or browser details with it. The list is kept in a database at Cloudflare. The site owner receives a notification email with each new address. A scrambled (peppered hash) form of the network part of your IP address is kept for 24 hours only to limit repeated sign-ups. See the live privacy.html for the current wording.</p>
 ```
 
 Also change the sentence "This website is hosted by GitHub Pages ..." to say it is hosted by Cloudflare Pages

@@ -7,27 +7,84 @@
    functions/api/notify.js and the README). contactEmail is shown if a sign-up fails.
 --------------------------------------------------------------------------- */
 const CONFIG = {
-  contactEmail: "fivestarcam@gmail.com",
+  contactEmail: "meterforge@gmail.com",
 };
 
 (function () {
   "use strict";
+  document.documentElement.classList.add("js-ready"); // tells early.js that scripts are working
 
   /* Launch-list forms ----------------------------------------------------- */
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const TIMEOUT_MS = 12000;
+  const SUCCESS_TEXT = "Thanks, you are on the list. One email when MeterForge is ready.";
 
+  // The status message lives in its own live region (the consent text next to the button is never touched).
+  // Clearing first makes a screen reader announce the same message again on a repeat submit.
   function setNote(note, text, kind) {
     if (!note) return;
-    note.textContent = text;
     note.classList.remove("is-ok", "is-error");
-    if (kind) note.classList.add(kind);
+    note.textContent = "";
+    if (!text) return;
+    window.setTimeout(function () {
+      note.textContent = text;
+      if (kind) note.classList.add(kind);
+    }, 60);
+  }
+
+  // Optional Cloudflare Turnstile: the server says whether it is switched on (GET /api/notify), the
+  // widget loads the first time someone touches a form, and nothing happens when it is off.
+  let turnstileKey; // undefined = not asked yet, then a Promise of the site key or null
+  function getTurnstileKey() {
+    if (!turnstileKey) {
+      turnstileKey = fetch("/api/notify", { headers: { Accept: "application/json" } })
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (d) { return (d && d.turnstileSiteKey) || null; })
+        .catch(function () { return null; });
+    }
+    return turnstileKey;
+  }
+  let turnstileScript;
+  function loadTurnstile() {
+    if (!turnstileScript) {
+      turnstileScript = new Promise(function (resolve, reject) {
+        const el = document.createElement("script");
+        el.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        el.async = true;
+        el.onload = function () { resolve(window.turnstile); };
+        el.onerror = function () { reject(new Error("turnstile script")); };
+        document.head.appendChild(el);
+      });
+    }
+    return turnstileScript;
   }
 
   document.querySelectorAll("form[data-notify]").forEach(function (form) {
     const input = form.querySelector('input[type="email"]');
     const button = form.querySelector('button[type="submit"]');
     const note = form.querySelector("[data-note]");
-    const trap = form.querySelector('input[name="website"]');
+    const trap = form.querySelector('input[name="kx_trap"]');
+    const slot = form.querySelector("[data-turnstile]");
+    let widgetId = null;
+    let token = "";
+    let tsRequired = false;
+
+    function startTurnstile() {
+      return getTurnstileKey().then(function (key) {
+        if (!key || !slot) return;
+        tsRequired = true;
+        if (widgetId !== null) return;
+        return loadTurnstile().then(function (ts) {
+          widgetId = ts.render(slot, {
+            sitekey: key,
+            callback: function (t) { token = t; },
+            "expired-callback": function () { token = ""; },
+            "error-callback": function () { token = ""; },
+          });
+        });
+      }).catch(function () {});
+    }
+    form.addEventListener("focusin", startTurnstile, { once: true });
 
     input.addEventListener("input", function () {
       input.removeAttribute("aria-invalid");
@@ -35,6 +92,7 @@ const CONFIG = {
 
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
+      if (button.disabled) return;
 
       const email = input.value.trim();
       if (!EMAIL_RE.test(email)) {
@@ -45,25 +103,32 @@ const CONFIG = {
       }
 
       button.disabled = true;
-      setNote(note, "Adding you to the list...");
+      const controller = new AbortController();
+      const timer = window.setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
       try {
+        await startTurnstile();
+        if (tsRequired && !token) {
+          setNote(note, "Please complete the security check, then press the button again.", "is-error");
+          return;
+        }
+        setNote(note, "Adding you to the list...");
         const res = await fetch("/api/notify", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
+          signal: controller.signal,
           body: JSON.stringify({
             email: email,
             source: form.dataset.source || "",
             consent: true,
-            website: trap ? trap.value : "",
+            kx_trap: trap ? trap.value : "",
+            turnstileToken: token,
           }),
         });
         let data = {};
         try { data = await res.json(); } catch (e) {}
         if (res.ok && data.ok) {
           form.reset();
-          setNote(note, data.status === "already"
-            ? "You are already on the list. Nothing more to do."
-            : "Thanks, you are on the list. One email when MeterForge is ready.", "is-ok");
+          setNote(note, SUCCESS_TEXT, "is-ok");
         } else if (res.status === 400 && data.error) {
           setNote(note, data.error, "is-error");
         } else if (res.status === 429) {
@@ -74,7 +139,9 @@ const CONFIG = {
       } catch (err) {
         setNote(note, "That did not go through. Please try again, or email " + CONFIG.contactEmail + ".", "is-error");
       } finally {
+        window.clearTimeout(timer);
         button.disabled = false;
+        if (widgetId !== null && window.turnstile) { token = ""; try { window.turnstile.reset(widgetId); } catch (e) {} }
       }
     });
   });

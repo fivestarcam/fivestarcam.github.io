@@ -53,15 +53,17 @@ jobs:
       - name: Attribution check
         run: bash tools/check-attribution.sh --files-only
 
-      # Only the public site files are uploaded (no README, tools, workflows or git history).
+      # Only an explicit list of public site files is uploaded (nothing else in the repo can ever be published).
+      # A new page or file type must be added to this list.
       - name: Collect site files
         run: |
           mkdir dist
-          rsync -a ./ dist/ \
-            --exclude '.git' --exclude '.github' --exclude 'tools' \
-            --exclude 'README.md' --exclude 'dist' \
-            --exclude 'functions' --exclude 'db' --exclude 'docs' --exclude 'mailer' --exclude '.claude' \
-            --exclude 'wrangler.toml' --exclude '.gitignore' --exclude '.DS_Store'
+          cp index.html privacy.html 404.html styles.css main.js early.js favicon.ico logo.png \
+             site.webmanifest robots.txt sitemap.xml _headers _redirects _routes.json dist/
+          cp -R assets dist/assets
+          for f in *.txt; do
+            if [[ "$f" =~ ^[0-9a-f]{32}\.txt$ ]]; then cp "$f" dist/; fi   # the IndexNow key file
+          done
           # Give the stylesheet and scripts a new address on every deploy (?v=<commit>), so a
           # browser that cached an older copy fetches the new one instead of mixing old CSS with new pages.
           V="${GITHUB_SHA::8}"
@@ -114,6 +116,17 @@ jobs:
           database_id = "${DB_ID}"
           EOF
           if [ "$IS_MAIN" != "1" ]; then
+            # Previews get a throwaway pepper for the rate-limit keys (new on every preview deploy, never
+            # reused for production, which needs the owner's own IP_PEPPER secret).
+            PEPPER=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')
+            cat >> wrangler.toml <<EOF
+
+          [vars]
+          IP_PEPPER = "${PEPPER}"
+
+          [env.preview.vars]
+          IP_PEPPER = "${PEPPER}"
+          EOF
             # Pages applies [env.preview] to preview deployments; point it at the preview database too.
             cat >> wrangler.toml <<EOF
 

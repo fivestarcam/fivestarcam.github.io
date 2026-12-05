@@ -3,3 +3,4 @@ subscribers-*.csv
 wrangler.toml
 dist/
 .claude/
+*.csv

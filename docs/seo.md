@@ -1,6 +1,6 @@
 # MeterForge site: SEO and discoverability
 
-Written 5 Dec 2026. Branch `seo`. Live site: <https://meterforge.pages.dev>.
+Written 5 Dec 2026. Branch `seo`. Live site: <https://meterforge.app>.
 
 This file is internal. It is redirected away on the live site (`_redirects`), marked
 noindex (`_headers`) and disallowed in `robots.txt`. Ask for `docs` to be added to the
@@ -10,12 +10,12 @@ noindex (`_headers`) and disallowed in `robots.txt`. Ask for `docs` to be added 
 
 | Area | Before | Now |
 |---|---|---|
-| Canonical, og:url, og:image, sitemap, robots, JSON-LD | All pointed at `fivestarcam.github.io`, so the live Cloudflare site told Google "the real page is on github.io" | All use `https://meterforge.pages.dev`, one value, changed with `tools/set-base-url.py` |
+| Canonical, og:url, og:image, sitemap, robots, JSON-LD | All pointed at `fivestarcam.github.io`, so the live Cloudflare site told Google "the real page is on github.io" | All use `https://meterforge.app`, one value, changed with `tools/set-base-url.py` |
 | Duplicate content | `main` served on both hosts, identical | github.io visitors are redirected by `early.js`; canonical names Cloudflare; clean-up options below |
 | Privacy URL | `/privacy.html` in canonical and sitemap, but Cloudflare 308-redirects it to `/privacy` | Canonical and sitemap use `/privacy` |
 | Title | 71 characters, ends "(coming soon)", gets truncated | `MeterForge \| Odd-Meter Drum Programmer for Metal and Djent` (58) |
 | Description | 233 characters, truncated in results | 144 characters |
-| Structured data | A bare `SoftwareApplication` | `@graph`: `WebSite`, `Person`, `SoftwareApplication` (with feature list and 8 screenshots), `FAQPage` generated from the 8 visible FAQs. No `offers` (price is TBA; a wrong price is worse than none) |
+| Structured data | A bare `SoftwareApplication` | `@graph`: `WebSite`, `Person`, `SoftwareApplication` (with feature list and 8 screenshots), `FAQPage` generated from the 8 visible FAQs. No `offers`: the app cannot be bought yet, so an `Offer` (A$29, AUD) would describe something that is not for sale. Add `offers` at launch |
 | Social cards | Good (1200x630 JPG, alt text) but relative to github.io | Absolute Cloudflare URLs, added `og:image:type` and `twitter:image:alt` |
 | Robots | Allowed everything | Adds `max-snippet:-1`; `/docs/` disallowed; 404 is `noindex, follow` |
 | Security and caching headers | Only Cloudflare defaults | `_headers`: CSP, HSTS, nosniff, frame-ancestors, referrer and permissions policies, cache lifetimes |
@@ -30,7 +30,7 @@ Page weight (gzipped HTML 8 KB, CSS 5 KB, JS 2 KB; hero image 64 KB at phone wid
 on desktop; the other screenshots are lazy-loaded) is about 85 to 115 KB before the
 first interaction. That is excellent and needs no work. Lighthouse could not be run
 locally (no Node). To measure, open <https://pagespeed.web.dev>, paste
-`https://meterforge.pages.dev/`, press Analyze, and read the Mobile tab. Expect green
+`https://meterforge.app/`, press Analyze, and read the Mobile tab. Expect green
 on all four scores. Re-run after the front-end redesign merges, because a new hero
 image is the thing most likely to hurt Largest Contentful Paint.
 
@@ -151,15 +151,15 @@ not used (one language, one region). Verification placeholders are in comments i
 
 ### Google Search Console
 1. Go to <https://search.google.com/search-console> and sign in.
-2. Add property > **URL prefix** > enter `https://meterforge.pages.dev/` > Continue.
+2. Add property > **URL prefix** > enter `https://meterforge.app/` > Continue.
    (Use the **Domain** option instead once you have a custom domain: it verifies by DNS.)
 3. Choose **HTML tag**. Copy the `content` value of the tag shown.
 4. In `index.html`, in the commented block near the top of `<head>`, uncomment the
    `google-site-verification` line and paste the token. Commit and push to `main`.
 5. Wait for the deploy (about a minute, check the Actions tab), then press **Verify**.
 6. Left menu > **Sitemaps** > enter `sitemap.xml` > Submit. It should say Success.
-7. Left menu > **URL inspection** > paste `https://meterforge.pages.dev/` > press
-   **Request indexing**. Repeat for `https://meterforge.pages.dev/privacy`.
+7. Left menu > **URL inspection** > paste `https://meterforge.app/` > press
+   **Request indexing**. Repeat for `https://meterforge.app/privacy`.
 8. Come back in a few days: **Pages** shows what is indexed, **Performance** shows queries.
    If you later move to a custom domain, add it as a new property and submit its sitemap;
    canonical links and the redirect carry the old address across.
@@ -169,11 +169,11 @@ not used (one language, one region). Verification placeholders are in comments i
 2. Easiest: **Import from Google Search Console** and approve. Otherwise Add a site >
    enter the URL > choose **HTML Meta Tag**, and paste the token into the commented
    `msvalidate.01` line in `index.html`.
-3. Sitemaps > Submit sitemap > `https://meterforge.pages.dev/sitemap.xml`.
+3. Sitemaps > Submit sitemap > `https://meterforge.app/sitemap.xml`.
 4. **IndexNow**: the key file is already on the site, at
-   `https://meterforge.pages.dev/3974e339734ab18789b9c5104dbe157e.txt` (the file name and its
+   `https://meterforge.app/3974e339734ab18789b9c5104dbe157e.txt` (the file name and its
    contents are the key). To announce changes, open
-   `https://api.indexnow.org/indexnow?url=https://meterforge.pages.dev/&key=3974e339734ab18789b9c5104dbe157e`
+   `https://api.indexnow.org/indexnow?url=https://meterforge.app/&key=3974e339734ab18789b9c5104dbe157e`
    in a browser after a deploy. This also notifies Yandex, Seznam and others, not Google.
    Bing powers DuckDuckGo, Ecosia and Yahoo results, so it is worth five minutes.
 

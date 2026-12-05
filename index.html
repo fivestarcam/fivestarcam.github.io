@@ -118,7 +118,7 @@
           "name": "How much will it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The plan is a one-off price of around $20 AUD, with free updates for life. No subscription. The final price will be confirmed at launch."
+            "text": "MeterForge will be a one-off purchase of A$29, with no subscription. Everyone on the mailing list gets it for A$19 at launch. Every update within a major version is free, so if you buy version 1 you get every 1.x update; a future version 2 would be a discounted upgrade for existing owners. The final price will be confirmed at launch."
           }
         },
         {
@@ -238,12 +238,14 @@
 
       <form class="notify-form" data-notify data-source="hero" novalidate>
         <label class="sr-only" for="hero-email">Email address</label>
-        <input id="hero-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" name="email" placeholder="you@example.com" required>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input id="hero-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" name="email" placeholder="you@example.com" aria-describedby="hero-consent hero-status" required>
+        <input class="hp" type="text" name="kx_trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Get notified</button>
-        <p class="form-note" data-note role="status" aria-live="polite">One email when it is ready to download. No spam. By joining you agree to be emailed about MeterForge; see the <a href="privacy.html">privacy policy</a>.</p>
+        <div class="ts-slot" data-turnstile></div>
+        <p class="form-note" id="hero-consent">One email when it is ready to download. No spam. By joining you agree to be emailed about MeterForge; see the <a href="privacy.html">privacy policy</a>.</p>
+        <p class="form-note form-status" id="hero-status" data-note role="status" aria-live="polite"></p>
       </form>
-      <noscript><p class="form-note">To join the launch list, email <a href="mailto:fivestarcam@gmail.com?subject=Notify%20me%20when%20MeterForge%20launches">fivestarcam@gmail.com</a>.</p></noscript>
+      <noscript><p class="form-note">To join the launch list, email <a href="mailto:meterforge@gmail.com?subject=Notify%20me%20when%20MeterForge%20launches">meterforge@gmail.com</a>.</p></noscript>
 
       <ul class="lcd" aria-label="At a glance">
         <li><span class="lcd-label">Seed</span><span class="lcd-value amber">28</span><span class="lcd-sub">styles</span></li>
@@ -550,7 +552,7 @@
           <ul class="chips">
             <li>Djent</li><li>Thall</li><li>Blast beat</li><li>Gallop</li><li>D-beat / Skank</li><li>Half-time</li><li>Double kick</li><li>Breakdown</li><li>Groove</li>
           </ul>
-          <h3 class="styles-label">Tributes <span class="new-note"><span class="new-dot" aria-hidden="true"></span>New in this version</span></h3>
+          <h3 class="styles-label">Tributes <span class="new-note"><span class="new-dot" aria-hidden="true"></span>Recently added</span></h3>
           <ul class="chips chips-violet">
             <li class="is-new">Neurosis<span class="sr-only"> (new)</span></li>
             <li class="is-new">Cult of Luna<span class="sr-only"> (new)</span></li>
@@ -575,7 +577,6 @@
           <p class="fine">Band names describe a musical style only. MeterForge is not affiliated with or endorsed by any of these artists.</p>
         </div>
         <figure class="shot shot-menu">
-        <figure class="shot shot-narrow">
           <picture>
             <source media="(prefers-color-scheme: light)" srcset="assets/img/seedmenu-light.webp" width="320" height="690">
             <img src="assets/img/seedmenu.webp" width="320" height="690" loading="lazy" decoding="async"
@@ -583,26 +584,27 @@
                  alt="The Seed idea style menu, with a Metal heading over Any, Djent, Thall, Blast beat, Gallop, D-beat, Half-time, Double kick, Breakdown and Groove, and a Tributes heading over the band-inspired styles including Neurosis, Cult of Luna, TesseracT, Converge, Leprous and Night Verses.">
           </picture>
         </figure>
-        </figure>
       </div>
     </div>
   </section>
 
   <!-- Notify -->
   <section id="notify" class="section cta" aria-labelledby="notify-title">
-    <div class="container cta-inner reveal">
+    <div class="container cta-inner">
       <img src="assets/icons/logo-256.png" width="112" height="112" alt="" class="cta-logo" loading="lazy">
       <h2 id="notify-title">Be first to hear it</h2>
       <p>MeterForge is in testing now. Leave your email and you will get one message when it is ready for Mac and Windows.</p>
-      <p class="price-note">Expected price: about <strong>$20 AUD, one-off</strong>, with lifetime updates.</p>
+      <p class="price-note"><strong>A$29 one-off</strong>, or <strong>A$19 at launch</strong> for the mailing list. Free updates for every 1.x version.</p>
       <form class="notify-form notify-form-center" data-notify data-source="cta" novalidate>
         <label class="sr-only" for="cta-email">Email address</label>
-        <input id="cta-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" name="email" placeholder="you@example.com" required>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input id="cta-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" name="email" placeholder="you@example.com" aria-describedby="cta-consent cta-status" required>
+        <input class="hp" type="text" name="kx_trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Get notified</button>
-        <p class="form-note" data-note role="status" aria-live="polite">Your email is used only to tell you about MeterForge. By joining you agree to be emailed about MeterForge; see the <a href="privacy.html">privacy policy</a>.</p>
+        <div class="ts-slot" data-turnstile></div>
+        <p class="form-note" id="cta-consent">Your email is used only to tell you about MeterForge. By joining you agree to be emailed about MeterForge; see the <a href="privacy.html">privacy policy</a>.</p>
+        <p class="form-note form-status" id="cta-status" data-note role="status" aria-live="polite"></p>
       </form>
-      <noscript><p class="form-note">To join the launch list, email <a href="mailto:fivestarcam@gmail.com?subject=Notify%20me%20when%20MeterForge%20launches">fivestarcam@gmail.com</a>.</p></noscript>
+      <noscript><p class="form-note">To join the launch list, email <a href="mailto:meterforge@gmail.com?subject=Notify%20me%20when%20MeterForge%20launches">meterforge@gmail.com</a>.</p></noscript>
     </div>
   </section>
 
@@ -620,7 +622,7 @@
         </details>
         <details>
           <summary>How much will it cost?</summary>
-          <p>The plan is a one-off price of around $20 AUD, with free updates for life. No subscription. The final price will be confirmed at launch.</p>
+          <p>MeterForge will be a one-off purchase of A$29, with no subscription. Everyone on the mailing list gets it for A$19 at launch. Every update within a major version is free, so if you buy version 1 you get every 1.x update; a future version 2 would be a discounted upgrade for existing owners. The final price will be confirmed at launch.</p>
         </details>
         <details>
           <summary>Which computers does it run on?</summary>
@@ -673,7 +675,7 @@
     <nav aria-label="Footer">
       <ul>
         <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="mailto:fivestarcam@gmail.com">Contact</a></li>
+        <li><a href="mailto:meterforge@gmail.com">Contact</a></li>
         <li><a href="#main">Back to top</a></li>
       </ul>
     </nav>

@@ -95,12 +95,15 @@ def render():
     for name, flags in SHOTS.items():
         for theme in THEMES:
             out = WORK / f"{name}-{theme}.png"
+            out.unlink(missing_ok=True)  # never crop a stale picture if this render fails
             # a fresh settings folder every time, so one shot's saved state (such as the Riff bank
             # panel being open) never leaks into the next
             with tempfile.TemporaryDirectory() as settings:
                 cmd = [str(binary), "--snapshot", str(out), "--settings-dir", settings, "--theme", theme] + flags
                 res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
             print(name, theme, res.stdout.strip().splitlines()[-1:] or res.returncode)
+            if res.returncode != 0 or not out.exists() or out.stat().st_size == 0:
+                sys.exit(f"Snapshot failed for {name} ({theme}), exit code {res.returncode}:\n{res.stderr.strip()[-500:]}")
 
 
 def save_webp(im, path, quality=82):
