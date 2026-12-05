@@ -1,7 +1,10 @@
 # Deploys the site to Cloudflare Pages.
-#   push to main          -> production (your live site)
-#   push to any other branch -> a preview at https://<branch>.<project>.pages.dev
+#   push to main          -> production (your live site, the production D1 database, the mailer Worker)
+#   push to redesign      -> a preview at https://redesign.<project>.pages.dev, bound to its OWN preview
+#                            D1 database (meterforge-subscribers-preview). Previews never touch the production
+#                            database or the mailer Worker, and never email the owner.
 #   Actions tab > Deploy to Cloudflare Pages > Run workflow -> deploy the chosen branch by hand
+#   To preview another branch, add its name to the push filter below. Tags never deploy.
 #
 # Needs two repository secrets (Settings > Secrets and variables > Actions):
 #   CLOUDFLARE_API_TOKEN   an API token with "Cloudflare Pages: Edit" AND "D1: Edit" permissions
@@ -10,14 +13,11 @@ name: Deploy to Cloudflare Pages
 
 on:
   push:
+    branches: [main, redesign]
   workflow_dispatch:
     inputs:
       cleanup_test_rows:
         description: "Also delete test sign-ups (test+...@example.com) from the subscribers table"
-        type: boolean
-        default: false
-      send_test_email:
-        description: "Let this deploy email the owner about sign-ups even on a preview (so you can test: sign up once, expect one email)"
         type: boolean
         default: false
 
@@ -31,7 +31,9 @@ permissions:
 
 env:
   PROJECT_NAME: meterforge   # the Cloudflare Pages project name
-  D1_NAME: meterforge-subscribers
+  D1_PROD_NAME: meterforge-subscribers
+  D1_PREVIEW_NAME: meterforge-subscribers-preview
+  WRANGLER: wrangler@4.169.1   # exact version, so a new release cannot change what runs with the API token
   NOTIFY_TO: fivestarcam@gmail.com   # who is emailed about new sign-ups (must be a verified Email Routing destination)
   MAILER_NAME: meterforge-mailer
   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -41,7 +43,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
 
@@ -70,11 +72,23 @@ jobs:
       # Creates the Pages project on the first run; on later runs it already exists and this step is skipped over.
       - name: Create the Pages project if it does not exist
         continue-on-error: true
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages project create ${{ env.PROJECT_NAME }} --production-branch=main
+        run: npx --yes "$WRANGLER" pages project create "$PROJECT_NAME" --production-branch=main
+
+      # main uses the production database; every other ref uses the separate preview database.
+      - name: Choose the database for this ref
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          if [ "$REF_TYPE" = "branch" ] && [ "$REF_NAME" = "main" ]; then
+            echo "D1_NAME=$D1_PROD_NAME" >> "$GITHUB_ENV"
+            echo "IS_MAIN=1" >> "$GITHUB_ENV"
+            echo "Production deploy: database $D1_PROD_NAME"
+          else
+            echo "D1_NAME=$D1_PREVIEW_NAME" >> "$GITHUB_ENV"
+            echo "IS_MAIN=0" >> "$GITHUB_ENV"
+            echo "Preview deploy: database $D1_PREVIEW_NAME (production database and mailer are not touched)"
+          fi
 
       # The subscribers database: create it if missing, bind it to the Functions, apply the schema.
       - name: Set up the D1 database and wrangler.toml
@@ -84,8 +98,8 @@ jobs:
             echo "Check that CLOUDFLARE_API_TOKEN has the 'D1: Edit' (Account) and 'Cloudflare Pages: Edit' permissions." >&2
             exit 1
           }
-          npx --yes wrangler@4 d1 create "$D1_NAME" || echo "d1 create did not succeed (fine if the database already exists)."
-          npx --yes wrangler@4 d1 list --json > d1-list.json || fail "Could not list D1 databases."
+          npx --yes "$WRANGLER" d1 create "$D1_NAME" || echo "d1 create did not succeed (fine if the database already exists)."
+          npx --yes "$WRANGLER" d1 list --json > d1-list.json || fail "Could not list D1 databases."
           DB_ID=$(python3 -c "import json,sys; print(next((d.get('uuid') or d.get('database_id') or '' for d in json.load(open('d1-list.json')) if d['name']==sys.argv[1]), ''))" "$D1_NAME")
           rm -f d1-list.json
           [ -n "$DB_ID" ] || fail "Database $D1_NAME does not exist and could not be created."
@@ -99,8 +113,18 @@ jobs:
           database_name = "${D1_NAME}"
           database_id = "${DB_ID}"
           EOF
+          if [ "$IS_MAIN" != "1" ]; then
+            # Pages applies [env.preview] to preview deployments; point it at the preview database too.
+            cat >> wrangler.toml <<EOF
+
+          [[env.preview.d1_databases]]
+          binding = "DB"
+          database_name = "${D1_NAME}"
+          database_id = "${DB_ID}"
+          EOF
+          fi
           cat wrangler.toml
-          npx --yes wrangler@4 d1 execute "$D1_NAME" --remote --file db/schema.sql || fail "Could not apply db/schema.sql."
+          npx --yes "$WRANGLER" d1 execute "$D1_NAME" --remote --file db/schema.sql || fail "Could not apply db/schema.sql."
 
       # Owner email on new sign-ups. Pages Functions cannot send email themselves, so a tiny Worker
       # (mailer/, with a send_email binding) does it and the Function calls it through a service binding.
@@ -108,6 +132,7 @@ jobs:
       # "Workers Scripts: Edit" on the API token. If any is missing this step only prints a notice and the
       # site deploys without the binding, so sign-ups keep working (just no email).
       - name: Set up the owner email notification (skipped if not ready)
+        if: ${{ github.ref == 'refs/heads/main' }}
         run: |
           skip() {
             echo "::notice title=Owner email notification is OFF::$1 Sign-ups still work; no email will be sent until this is fixed and the site is redeployed."
@@ -152,7 +177,7 @@ jobs:
           destination_address = "${NOTIFY_TO}"
           EOF
           cd mailer
-          if ! npx --yes wrangler@4 deploy > ../mailer-deploy.log 2>&1; then
+          if ! npx --yes "$WRANGLER" deploy > ../mailer-deploy.log 2>&1; then
             cat ../mailer-deploy.log
             skip "Could not deploy the ${MAILER_NAME} Worker. Check that Email Routing is enabled on meterforge.app, ${NOTIFY_TO} is verified, and CLOUDFLARE_API_TOKEN has 'Workers Scripts: Edit'."
           fi
@@ -164,17 +189,16 @@ jobs:
           binding = "MAILER"
           service = "${MAILER_NAME}"
           EOF
-          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.send_test_email }}" = "true" ]; then
-            printf '\n[vars]\nNOTIFY_ON_PREVIEW = "1"\n' >> wrangler.toml
-            echo "Test mode: this deployment will email the owner about sign-ups even on a preview."
-          fi
           echo "::notice title=Owner email notification is ON::New sign-ups on meterforge.app email ${NOTIFY_TO}."
           cat wrangler.toml
 
+      # Targets the preview database on every ref except main.
       - name: Delete test sign-ups (manual runs only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.cleanup_test_rows }}
-        run: npx --yes wrangler@4 d1 execute "$D1_NAME" --remote --command "DELETE FROM subscribers WHERE email LIKE 'test+%@example.com'; DELETE FROM rate_limits;"
+        run: npx --yes "$WRANGLER" d1 execute "$D1_NAME" --remote --command "DELETE FROM subscribers WHERE email LIKE 'test+%@example.com'; DELETE FROM rate_limits;"
 
       # Runs from the repo root so wrangler finds functions/ and wrangler.toml (output dir: dist).
       - name: Deploy
-        run: npx --yes wrangler@4 pages deploy --project-name="$PROJECT_NAME" --branch="${{ github.ref_name }}" --commit-dirty=true
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: npx --yes "$WRANGLER" pages deploy --project-name="$PROJECT_NAME" --branch="$BRANCH" --commit-dirty=true
