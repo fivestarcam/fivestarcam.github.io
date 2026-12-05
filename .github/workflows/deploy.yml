@@ -42,6 +42,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Owner's rule: no reference to AI tools in tracked files or commit messages. Files only until the
+      # history rewrite is done; then switch to: bash tools/check-attribution.sh --range "<before>..<sha>"
+      # (the push event's "before" is all zeros on a new branch: fall back to --files-only there).
+      - name: Attribution check
+        run: bash tools/check-attribution.sh --files-only
 
       # Only the public site files are uploaded (no README, tools, workflows or git history).
       - name: Collect site files
@@ -50,7 +58,7 @@ jobs:
           rsync -a ./ dist/ \
             --exclude '.git' --exclude '.github' --exclude 'tools' \
             --exclude 'README.md' --exclude 'dist' \
-            --exclude 'functions' --exclude 'db' --exclude 'docs' --exclude 'mailer' \
+            --exclude 'functions' --exclude 'db' --exclude 'docs' --exclude 'mailer' --exclude '.claude' \
             --exclude 'wrangler.toml' --exclude '.gitignore' --exclude '.DS_Store'
           # Give the stylesheet and scripts a new address on every deploy (?v=<commit>), so a
           # browser that cached an older copy fetches the new one instead of mixing old CSS with new pages.
