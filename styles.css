@@ -367,7 +367,8 @@ html.menu-open .site-header { background: var(--bg); }
 .page h2 { font-size: 1.35rem; font-weight: 750; margin-top: 2.2em; }
 .page p, .page li { color: var(--text-dim); }
 .page strong { color: var(--text); }
-.page ul { padding-left: 1.3em; display: grid; gap: 8px; margin-bottom: 1em; }
+.page ul, .page ol { padding-left: 1.3em; display: grid; gap: 8px; margin-bottom: 1em; }
+.page ol li p { margin: 10px 0 0; }
 .page code { font: 0.9em var(--mono); padding: 2px 6px; border-radius: 5px; background: var(--panel-2); color: var(--text); overflow-wrap: anywhere; }
 .page pre { margin: 12px 0 20px; padding: 12px 14px; border-radius: 8px; background: var(--panel-2); overflow-x: auto; }
 .page pre code { padding: 0; background: none; overflow-wrap: normal; white-space: pre; }
