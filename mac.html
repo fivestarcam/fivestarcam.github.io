@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<script src="early.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opening MeterForge on a Mac | MeterForge</title>
+<meta name="description" content="macOS says it could not verify MeterForge? How to open it the first time, in four steps.">
+<meta name="author" content="Cameron Macdonald">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://meterforge.app/mac">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfcfd" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeterForge">
+<meta property="og:url" content="https://meterforge.app/mac">
+<meta property="og:title" content="Opening MeterForge on a Mac">
+<meta property="og:description" content="macOS says it could not verify MeterForge? How to open it the first time.">
+<meta property="og:image" content="https://meterforge.app/assets/img/og-image.jpg">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Opening MeterForge on a Mac">
+<meta name="twitter:description" content="macOS says it could not verify MeterForge? How to open it the first time.">
+<meta name="twitter:image" content="https://meterforge.app/assets/img/og-image.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="MeterForge home">
+      <img src="assets/icons/logo-96.png" width="36" height="36" alt="">
+      <span>MeterForge</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+      <ul>
+        <li><a href="./#features">Features</a></li>
+        <li><a href="./#riff-bank">Riff bank</a></li>
+        <li><a href="./#how">How it works</a></li>
+        <li><a href="./#styles">Styles</a></li>
+        <li><a href="./#faq">FAQ</a></li>
+        <li class="nav-cta"><a class="btn" href="./#notify">Get notified</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-small header-cta" href="./#notify">Get notified</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <span class="sr-only">Menu</span>
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="container container-narrow">
+    <h1>Opening MeterForge on a Mac</h1>
+    <p class="updated">For the first time you open it</p>
+
+    <div class="summary-box">
+      <p><strong>Seeing &ldquo;Apple could not verify &lsquo;MeterForge&rsquo; is free of malware&rdquo;?</strong> That is expected for now. MeterForge is not yet signed with an Apple Developer ID, so macOS asks you to allow it once. After that it opens like any other app.</p>
+    </div>
+
+    <h2>Four steps</h2>
+    <ol>
+      <li>Drag <strong>MeterForge</strong> into your <strong>Applications</strong> folder and open it. When the warning appears, click <strong>Done</strong> (not Move to Bin).</li>
+      <li>Click the button below. Your browser asks whether to open System Settings: allow it.
+        <p><a class="btn" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension">Open Privacy &amp; Security</a></p>
+        <p>(Or open <strong>System Settings</strong> and choose <strong>Privacy &amp; Security</strong> yourself.)</p>
+      </li>
+      <li>Scroll down to <strong>Security</strong>, where it says <em>&ldquo;MeterForge&rdquo; was blocked to protect your Mac</em>, and click <strong>Open Anyway</strong>.</li>
+      <li>Enter your Mac password, then click <strong>Open</strong>. Done: from now on MeterForge opens normally.</li>
+    </ol>
+    <p>No <strong>Open Anyway</strong> button? It only shows for a while after macOS blocks the app. Open MeterForge again, click <strong>Done</strong>, and go back to Privacy &amp; Security.</p>
+
+    <h2>Prefer Terminal?</h2>
+    <p>After dragging MeterForge into Applications, this one line does the same thing:</p>
+    <pre><code>xattr -dr com.apple.quarantine /Applications/MeterForge.app</code></pre>
+
+    <h2>Is it safe?</h2>
+    <p>The warning means only that MeterForge is not yet registered with Apple, which costs a yearly fee and comes before MeterForge goes on sale. The app works offline and never sends your music anywhere (see the <a href="privacy">privacy policy</a>). Every update MeterForge offers is signed and checked before you use it.</p>
+
+    <h2>Still stuck?</h2>
+    <p>Email <a href="mailto:meterforge@gmail.com">meterforge@gmail.com</a> with your macOS version and what you see.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="assets/icons/logo-96.png" width="32" height="32" alt="">
+      <span>MeterForge</span>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="./">Home</a></li>
+        <li><a href="mailto:meterforge@gmail.com">Contact</a></li>
+      </ul>
+    </nav>
+    <p class="copyright">&copy; 2026 Cameron Macdonald. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

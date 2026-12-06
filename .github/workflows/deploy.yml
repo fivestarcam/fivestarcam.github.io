@@ -56,7 +56,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir dist
-          cp index.html privacy.html 404.html styles.css main.js early.js favicon.ico logo.png \
+          cp index.html privacy.html mac.html 404.html styles.css main.js early.js favicon.ico logo.png \
              site.webmanifest robots.txt sitemap.xml _headers _redirects _routes.json dist/
           cp -R assets dist/assets
           for f in *.txt; do
