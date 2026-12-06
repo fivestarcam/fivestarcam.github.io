@@ -177,7 +177,8 @@ not used (one language, one region). Verification placeholders are in comments i
    in a browser after a deploy. This also notifies Yandex, Seznam and others, not Google.
    Bing powers DuckDuckGo, Ecosia and Yahoo results, so it is worth five minutes.
 
-### Analytics (decision for the owner)
+### Analytics
+**Decided 2026-12-06:** Cloudflare Web Analytics is on (enabled on the Pages project; `_headers` allows `static.cloudflareinsights.com` and `cloudflareinsights.com`; privacy.html describes it). Earlier notes:
 `privacy.html` says "no analytics". Search Console already gives search queries and
 clicks without touching the site. If you want visit counts, Cloudflare Web Analytics is
 cookie-less and privacy-friendly (Cloudflare dashboard > Web Analytics > add site; it
