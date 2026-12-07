@@ -554,3 +554,6 @@ html.menu-open .site-header { background: var(--bg); }
 /* Expected price under the sign-up heading */
 .price-note { margin-top: 6px; color: var(--text-dim); }
 .price-note strong { color: var(--accent); font-weight: 700; }
+
+/* Steinberg's ASIO Compatible Logo: shown unaltered and at a fixed size (their usage guidelines) */
+.asio-logo { display: block; width: 68px; height: auto; margin-top: 12px; border-radius: 0; }
