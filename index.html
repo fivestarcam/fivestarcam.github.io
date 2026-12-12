@@ -78,7 +78,8 @@
         "Crop-style bar resizing that picks the time signature for you",
         "Polymetric cycles that run across the bar line",
         "One-click Seed button and Seed panel with 28 metal, djent and tribute styles",
-        "Record riffs over the drums",
+        "Record riffs over the drums, or over a click section in any time signature",
+        "Paste over bars to keep a recorded riff lined up",
         "Riff bank of reusable ideas",
         "Select bars and the riff audio under them together",
         "VST3 and Audio Unit plug-ins on riff tracks",
@@ -202,6 +203,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "If you let it. MeterForge asks once whether to check for a new version (at most once a day, and never while you play, record or export). It shows what changed and lets you download it, wait or skip. Every update is signed and checked first, and a check sends only your platform and update channel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I record a riff before I have written any drums?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose Insert, then Click section, to add bars in any time signature with a hi-hat click on each beat group, on every beat, or none. Record your riff over it, then write the drums underneath: bars added at the end of the song go in under the riff, and Paste over writes copied drums into the selected bars without adding any, so the riff stays lined up."
           }
         },
         {
@@ -331,13 +340,14 @@
           <div>
             <p class="tag pink">Riff tracks and plug-ins</p>
             <h3>Record the riff over the drums</h3>
-            <p>Plug in a guitar or bass, loop a few bars and record. Every pass round the loop is kept as its own take, with a one-bar count-in in the meter you start on. Slice, move and crossfade the clips, then put your amp sim on the track. Your take is recorded clean, so you can change the tone any time, even on an old idea.</p>
+            <p>Plug in a guitar or bass, loop a few bars and record. Every pass round the loop is kept as its own take, and recording again from the same spot plays the new take from its first note. There is a one-bar count-in in the meter you start on. Slice, move and crossfade the clips, then put your amp sim on the track. Your take is recorded clean, so you can change the tone any time, even on an old idea.</p>
           </div>
           <ul class="ticks">
             <li>Up to eight riff tracks, or import audio. Adding a track makes room for it, and a small x removes one</li>
             <li>VST3 plug-ins, plus Audio Units on Mac, up to eight per track</li>
             <li>Select bars and the riff audio under them in one drag, then copy, move or repeat it all as one</li>
             <li>Audio can follow the bars when you move or repeat them</li>
+            <li>No drums yet? Insert a click section in any time signature, with a hi-hat click on each beat group, on every beat or none, and record the riff first. Bars added at the end of the song go in under a riff instead of cutting it in half</li>
           </ul>
         </div>
         <figure class="shot">
@@ -488,7 +498,7 @@
           </picture>
           </div>
           <h4>A mixer that stays out of the way</h4>
-          <p>A drawer that slides up while you keep editing. Thirteen drum strips, Drums and Riffs buses for balancing the kit against the guitar, and master meters with LUFS loudness and true peak.</p>
+          <p>A drawer that slides up while you keep editing. Thirteen drum strips, Drums and Riffs buses for balancing the kit against the guitar, and master meters with LUFS loudness and true peak. Every drum lane in the grid has its own M and S buttons, and the Master strip has a mute that silences everything you hear, with a reminder bar over the editor while it is on.</p>
         </article>
         <article class="card reveal">
           <div class="card-shot">
@@ -524,6 +534,7 @@
         <li class="reveal"><h4>Light and dark</h4><p>Dark by default, a designed light look, or match your system and switch with it, live and with no restart.</p></li>
         <li class="reveal"><h4>Help built in</h4><p>A searchable guide that starts with a five-minute Getting started walkthrough, then musical examples and a Hotkeys view for every shortcut.</p></li>
         <li class="reveal"><h4>What's new, in the app</h4><p>Every version's changes, newest first and searchable, under Help. MeterForge can also tell you when a new version is out, if you let it.</p></li>
+        <li class="reveal"><h4>Paste over</h4><p>Cmd+Shift+V (Ctrl+Shift+V on Windows) writes copied drums into the selected bars without adding any, so a riff you have already recorded stays lined up. A one-bar groove fills a longer selection.</p></li>
         <li class="reveal"><h4>One undo for a whole idea</h4><p>A seed, an insert or a pull from the Riff bank is a single undo step, so trying things costs nothing.</p></li>
         <li class="reveal"><h4>Low latency on Windows</h4><p>ASIO&reg; driver support, so you can play through your amp sim without the lag.</p><img class="asio-logo" src="assets/img/asio-compatible-logo.png" width="68" height="64" alt="ASIO Compatible. ASIO is a registered trademark of Steinberg Media Technologies GmbH" loading="lazy"></li>
         <li class="reveal"><h4>Autosave and recovery</h4><p>Your song is saved in the background every couple of minutes, and unsaved work is offered back after a crash.</p></li>
@@ -548,7 +559,7 @@
         <li class="reveal">
           <span class="step-num" aria-hidden="true">02</span>
           <h3>Record a riff over it</h3>
-          <p>Arm a riff track, loop the bars and play. Every pass is kept as a take, and your amp sim is on the track while you play.</p>
+          <p>Arm a riff track, loop the bars and play. Every pass is kept as a take, and your amp sim is on the track while you play. No drums yet? Insert a click section and record first.</p>
         </li>
         <li class="reveal">
           <span class="step-num" aria-hidden="true">03</span>
@@ -690,6 +701,10 @@
         <details>
           <summary>Does it tell me about updates?</summary>
           <p>If you let it. MeterForge asks once whether to check for a new version (at most once a day, and never while you play, record or export). It shows what changed and lets you download it, wait or skip. Every update is signed and checked first, and a check sends only your platform and update channel.</p>
+        </details>
+        <details>
+          <summary>Can I record a riff before I have written any drums?</summary>
+          <p>Yes. Choose Insert, then Click section, to add bars in any time signature with a hi-hat click on each beat group, on every beat, or none. Record your riff over it, then write the drums underneath: bars added at the end of the song go in under the riff, and Paste over writes copied drums into the selected bars without adding any, so the riff stays lined up.</p>
         </details>
         <details>
           <summary>How will I know what changes between versions?</summary>
