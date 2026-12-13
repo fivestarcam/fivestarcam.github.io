@@ -5,7 +5,7 @@
 <script src="early.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MeterForge | Odd-Meter Drum Programmer for Metal and Djent</title>
-<meta name="description" content="Write metal, djent and odd-meter drum parts fast. One click seeds a groove in any meter, then record riffs, keep ideas and export MIDI and audio. Coming soon for Mac and Windows.">
+<meta name="description" content="Write metal, djent and odd-meter drum parts fast. One click seeds a groove in any meter, then play an electronic kit, record riffs, keep ideas and export MIDI and audio. Coming soon for Mac and Windows.">
 <meta name="author" content="Cameron Macdonald">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <!-- Search engine ownership tags go here once you have them (see docs/seo.md):
@@ -72,7 +72,7 @@
       "applicationCategory": "MultimediaApplication",
       "applicationSubCategory": "Drum programmer",
       "operatingSystem": "macOS 15 or later, Windows",
-      "description": "A standalone drum programmer for quickly writing metal, djent and odd-meter drum parts. Seed ideas in many styles, record riffs over the drums, keep ideas in a Riff bank, host VST3 and Audio Unit plug-ins, and export MIDI, WAV, MP3 and stems.",
+      "description": "A standalone drum programmer for quickly writing metal, djent and odd-meter drum parts. Seed ideas in many styles, record riffs over the drums, keep ideas in a Riff bank, host VST3 and Audio Unit plug-ins, play and record an electronic drum kit, and export MIDI, WAV, MP3 and stems.",
       "featureList": [
         "Any meter and grouping, such as 7/8 as 2+2+3",
         "Crop-style bar resizing that picks the time signature for you",
@@ -80,6 +80,10 @@
         "One-click Seed button and Seed panel with 28 metal, djent and tribute styles",
         "Record riffs over the drums, or over a click section in any time signature",
         "Paste over bars to keep a recorded riff lined up",
+        "Loop riff audio past the last bar, with or without drums",
+        "Play an electronic drum kit over USB, with pad layouts for General MIDI, Roland, Alesis, Yamaha DTX and EFNOTE kits, Learn pads and hi-hat pedal support",
+        "Record an electronic kit into the grid, in passes, with add, replace, punch in, re-fit to a finer grid and step entry",
+        "Play the drums through a drum plug-in",
         "Riff bank of reusable ideas",
         "Select bars and the riff audio under them together",
         "VST3 and Audio Unit plug-ins on riff tracks",
@@ -162,7 +166,7 @@
           "name": "Which plug-ins does it support?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "VST3 plug-ins on Mac and Windows, and Audio Units on Mac. They go on riff tracks as inserts, up to eight per track, which is ideal for amp sims and effects. Plug-ins are checked in a separate helper when scanned, so a faulty one cannot take MeterForge down. The drums play from the built-in kit; to use your own drum plug-in, export MIDI and load it in your DAW."
+            "text": "VST3 plug-ins on Mac and Windows, and Audio Units on Mac. They go on riff tracks as inserts, up to eight per track, which is ideal for amp sims and effects. Plug-ins are checked in a separate helper when scanned, so a faulty one cannot take MeterForge down. The drums play from the built-in kit, or you can choose a drum plug-in with the Kit button on the Drums strip in the mixer: your song and any electronic kit you play then sound through it, and it is included when you export audio."
           }
         },
         {
@@ -211,6 +215,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. Choose Insert, then Click section, to add bars in any time signature with a hi-hat click on each beat group, on every beat, or none. Record your riff over it, then write the drums underneath: bars added at the end of the song go in under the riff, and Paste over writes copied drums into the selected bars without adding any, so the riff stays lined up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play an electronic drum kit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Plug a kit in over USB and MeterForge asks once whether to play it. Pick the closest pad layout (General MIDI, Roland TD-07 to TD-50, Alesis, Yamaha DTX or EFNOTE) or teach it pad by pad with Learn pads, and the hi-hat pedal opens and closes the hat. You can then record your playing into the bars, in passes round a loop, adding to or replacing what is there, or punching in on selected bars, and step in hits one pad at a time. Layouts are a good start but not a guarantee, as every kit is set up a little differently, so use Learn pads if a pad plays the wrong drum. Drums can also play through a drum plug-in you choose in the mixer."
           }
         },
         {
@@ -348,6 +360,7 @@
             <li>Select bars and the riff audio under them in one drag, then copy, move or repeat it all as one</li>
             <li>Audio can follow the bars when you move or repeat them</li>
             <li>No drums yet? Insert a click section in any time signature, with a hi-hat click on each beat group, on every beat or none, and record the riff first. Bars added at the end of the song go in under a riff instead of cutting it in half</li>
+            <li>Loop riff audio even with no drums under it: drag along the top of the ruler past the last bar</li>
           </ul>
         </div>
         <figure class="shot">
@@ -528,6 +541,9 @@
 
       <ul class="mini-grid" aria-label="More features">
         <li class="reveal"><h4>Edit while it plays</h4><p>Paint, seed and rearrange with the loop running. You hear each change on the next pass.</p></li>
+        <li class="reveal"><h4>Play your electronic kit</h4><p>Plug in a V-Drums, Alesis, Yamaha DTX or EFNOTE kit over USB and play it through MeterForge, with the matching lane lighting up on each hit. Pick your kit's pad layout or teach it pad by pad with Learn pads, and the hi-hat pedal opens and closes the hat.</p></li>
+        <li class="reveal"><h4>Record the kit into the grid</h4><p>Hit Record and your playing is snapped to each bar's grid, odd meters and triplets included, with your velocity. Build a part pass by pass round a loop, add to or replace bars, punch in on selected bars, re-fit a fast fill to a finer grid, or step in hits one pad at a time. Calibrate lines recordings up with your audio setup.</p></li>
+        <li class="reveal"><h4>Your own drum plug-in</h4><p>Choose a drum plug-in with the Kit button in the mixer and your song and your pads play through it, and through your audio export. Listen to a few pads first: plug-ins disagree about which note is which drum, and you can change a lane's note to match.</p></li>
         <li class="reveal"><h4>A real drum kit</h4><p>A built-in sampled kit across 13 lanes: kick, snare, four toms, hats, ride, bell, china and two crashes. Accents and ghost notes included.</p></li>
         <li class="reveal"><h4>Zoom</h4><p>Pinch, or hold Cmd (Ctrl on Windows) and scroll, to zoom the timeline. The − and + buttons do the same.</p></li>
         <li class="reveal"><h4>Smooth scrolling</h4><p>Swipe sideways with two fingers over the arrangement, riff tracks or step grid and all three move together.</p></li>
@@ -559,7 +575,7 @@
         <li class="reveal">
           <span class="step-num" aria-hidden="true">02</span>
           <h3>Record a riff over it</h3>
-          <p>Arm a riff track, loop the bars and play. Every pass is kept as a take, and your amp sim is on the track while you play. No drums yet? Insert a click section and record first.</p>
+          <p>Arm a riff track, loop the bars and play. Every pass is kept as a take, and your amp sim is on the track while you play. No drums yet? Insert a click section and record first. Or play the drums yourself on an electronic kit and record them into the grid.</p>
         </li>
         <li class="reveal">
           <span class="step-num" aria-hidden="true">03</span>
@@ -679,7 +695,7 @@
         </details>
         <details>
           <summary>Which plug-ins does it support?</summary>
-          <p>VST3 plug-ins on Mac and Windows, and Audio Units on Mac. They go on riff tracks as inserts, up to eight per track, which is ideal for amp sims and effects. Plug-ins are checked in a separate helper when scanned, so a faulty one cannot take MeterForge down. The drums play from the built-in kit; to use your own drum plug-in, export MIDI and load it in your DAW.</p>
+          <p>VST3 plug-ins on Mac and Windows, and Audio Units on Mac. They go on riff tracks as inserts, up to eight per track, which is ideal for amp sims and effects. Plug-ins are checked in a separate helper when scanned, so a faulty one cannot take MeterForge down. The drums play from the built-in kit, or you can choose a drum plug-in with the Kit button on the Drums strip in the mixer: your song and any electronic kit you play then sound through it, and it is included when you export audio.</p>
         </details>
         <details>
           <summary>Can I change the keyboard shortcuts?</summary>
@@ -705,6 +721,10 @@
         <details>
           <summary>Can I record a riff before I have written any drums?</summary>
           <p>Yes. Choose Insert, then Click section, to add bars in any time signature with a hi-hat click on each beat group, on every beat, or none. Record your riff over it, then write the drums underneath: bars added at the end of the song go in under the riff, and Paste over writes copied drums into the selected bars without adding any, so the riff stays lined up.</p>
+        </details>
+        <details>
+          <summary>Can I play an electronic drum kit?</summary>
+          <p>Yes. Plug a kit in over USB and MeterForge asks once whether to play it. Pick the closest pad layout (General MIDI, Roland TD-07 to TD-50, Alesis, Yamaha DTX or EFNOTE) or teach it pad by pad with Learn pads, and the hi-hat pedal opens and closes the hat. You can then record your playing into the bars, in passes round a loop, adding to or replacing what is there, or punching in on selected bars, and step in hits one pad at a time. Layouts are a good start but not a guarantee, as every kit is set up a little differently, so use Learn pads if a pad plays the wrong drum. Drums can also play through a drum plug-in you choose in the mixer.</p>
         </details>
         <details>
           <summary>How will I know what changes between versions?</summary>
