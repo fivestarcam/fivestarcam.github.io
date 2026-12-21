@@ -79,11 +79,14 @@
         "Polymetric cycles that run across the bar line",
         "One-click Seed button and Seed panel with 28 metal, djent and tribute styles",
         "Record riffs over the drums, or over a click section in any time signature",
-        "Paste over bars to keep a recorded riff lined up",
+        "Paste bars at the playhead, or paste over bars to keep a recorded riff lined up",
         "Loop riff audio past the last bar, with or without drums",
         "Play an electronic drum kit over USB, with pad layouts for General MIDI, Roland, Alesis, Yamaha DTX and EFNOTE kits, Learn pads and hi-hat pedal support",
         "Record an electronic kit into the grid, in passes, with add, replace, punch in, re-fit to a finer grid and step entry",
         "Play the drums through a drum plug-in",
+        "Up to eight drum tracks in one song, so a drummer can add their own part and keep yours",
+        "A saved recording of what your plug-ins sound like, so a friend without them still hears your tone",
+        "Save window layouts for writing, mixing and recording",
         "Riff bank of reusable ideas",
         "Select bars and the riff audio under them together",
         "VST3 and Audio Unit plug-ins on riff tracks",
@@ -223,6 +226,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. Plug a kit in over USB and MeterForge asks once whether to play it. Pick the closest pad layout (General MIDI, Roland TD-07 to TD-50, Alesis, Yamaha DTX or EFNOTE) or teach it pad by pad with Learn pads, and the hi-hat pedal opens and closes the hat. You can then record your playing into the bars, in passes round a loop, adding to or replacing what is there, or punching in on selected bars, and step in hits one pad at a time. Layouts are a good start but not a guarantee, as every kit is set up a little differently, so use Learn pads if a pad plays the wrong drum. Drums can also play through a drum plug-in you choose in the mixer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a drummer add their own part to my song?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A song holds up to eight drum tracks, each with its own row in the timeline, kit, level, mute, solo and lock. Add one with + Track (empty, seeded, a copy or a percussion layer), copy bars between tracks, and send the project back. When you open a project from someone else MeterForge offers to lock their drum tracks, and MIDI and stems export each drum track separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a friend hear my tone if they don't have my plug-ins?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A saved project holds a recording of what your plug-ins sound like, so a friend without your amp sim or drum plug-in still hears your tone. With the plug-in installed it plays as always, and your own recordings and settings are never touched. The recording is made in the background after each save and adds a few MB for each minute of each printed track, and you can turn it off in the Edit menu."
           }
         },
         {
@@ -544,13 +563,16 @@
         <li class="reveal"><h4>Play your electronic kit</h4><p>Plug in a V-Drums, Alesis, Yamaha DTX or EFNOTE kit over USB and play it through MeterForge, with the matching lane lighting up on each hit. Pick your kit's pad layout or teach it pad by pad with Learn pads, and the hi-hat pedal opens and closes the hat.</p></li>
         <li class="reveal"><h4>Record the kit into the grid</h4><p>Hit Record and your playing is snapped to each bar's grid, odd meters and triplets included, with your velocity. Build a part pass by pass round a loop, add to or replace bars, punch in on selected bars, re-fit a fast fill to a finer grid, or step in hits one pad at a time. Calibrate lines recordings up with your audio setup.</p></li>
         <li class="reveal"><h4>Your own drum plug-in</h4><p>Choose a drum plug-in with the Kit button in the mixer and your song and your pads play through it, and through your audio export. Listen to a few pads first: plug-ins disagree about which note is which drum, and you can change a lane's note to match.</p></li>
+        <li class="reveal"><h4>Drum tracks for collaborators</h4><p>Send a song to a drummer and they can add their own part and keep yours. A song holds up to eight drum tracks, each with its own kit, level, mute, solo and lock, and you can copy bars between them. Open a project from someone else and MeterForge offers to lock their tracks, and MIDI and stems export each drum track separately.</p></li>
+        <li class="reveal"><h4>Your tone travels with the project</h4><p>A saved project holds a recording of what your amp sim and drum plug-ins sound like, so a friend without them still hears your tone. With the plug-in installed it plays as always, and your own recordings and settings are never touched. You can turn it off in the Edit menu.</p></li>
+        <li class="reveal"><h4>Window layouts</h4><p>Set the window up once and every new project starts that way, mixer and all. Under View, Layout, pick Writing, Mixing or Recording, or save your own named layouts. Layouts stay on your computer.</p></li>
         <li class="reveal"><h4>A real drum kit</h4><p>A built-in sampled kit across 13 lanes: kick, snare, four toms, hats, ride, bell, china and two crashes. Accents and ghost notes included.</p></li>
         <li class="reveal"><h4>Zoom</h4><p>Pinch, or hold Cmd (Ctrl on Windows) and scroll, to zoom the timeline. The − and + buttons do the same.</p></li>
         <li class="reveal"><h4>Smooth scrolling</h4><p>Swipe sideways with two fingers over the arrangement, riff tracks or step grid and all three move together.</p></li>
         <li class="reveal"><h4>Light and dark</h4><p>Dark by default, a designed light look, or match your system and switch with it, live and with no restart.</p></li>
         <li class="reveal"><h4>Help built in</h4><p>A searchable guide that starts with a five-minute Getting started walkthrough, then musical examples and a Hotkeys view for every shortcut.</p></li>
         <li class="reveal"><h4>What's new, in the app</h4><p>Every version's changes, newest first and searchable, under Help. MeterForge can also tell you when a new version is out, if you let it.</p></li>
-        <li class="reveal"><h4>Paste over</h4><p>Cmd+Shift+V (Ctrl+Shift+V on Windows) writes copied drums into the selected bars without adding any, so a riff you have already recorded stays lined up. A one-bar groove fills a longer selection.</p></li>
+        <li class="reveal"><h4>Paste at the playhead, or over bars</h4><p>Click the time ruler and Paste puts the copied bars there, on the nearest bar line (untick Paste Snaps to Bar Lines in the Edit menu to drop them anywhere). Paste over, Cmd+Shift+V (Ctrl+Shift+V on Windows) writes copied drums into the selected bars without adding any, so a riff you have already recorded stays lined up. A one-bar groove fills a longer selection.</p></li>
         <li class="reveal"><h4>One undo for a whole idea</h4><p>A seed, an insert or a pull from the Riff bank is a single undo step, so trying things costs nothing.</p></li>
         <li class="reveal"><h4>Low latency on Windows</h4><p>ASIO&reg; driver support, so you can play through your amp sim without the lag.</p><img class="asio-logo" src="assets/img/asio-compatible-logo.png" width="68" height="64" alt="ASIO Compatible. ASIO is a registered trademark of Steinberg Media Technologies GmbH" loading="lazy"></li>
         <li class="reveal"><h4>Autosave and recovery</h4><p>Your song is saved in the background every couple of minutes, and unsaved work is offered back after a crash.</p></li>
@@ -725,6 +747,14 @@
         <details>
           <summary>Can I play an electronic drum kit?</summary>
           <p>Yes. Plug a kit in over USB and MeterForge asks once whether to play it. Pick the closest pad layout (General MIDI, Roland TD-07 to TD-50, Alesis, Yamaha DTX or EFNOTE) or teach it pad by pad with Learn pads, and the hi-hat pedal opens and closes the hat. You can then record your playing into the bars, in passes round a loop, adding to or replacing what is there, or punching in on selected bars, and step in hits one pad at a time. Layouts are a good start but not a guarantee, as every kit is set up a little differently, so use Learn pads if a pad plays the wrong drum. Drums can also play through a drum plug-in you choose in the mixer.</p>
+        </details>
+        <details>
+          <summary>Can a drummer add their own part to my song?</summary>
+          <p>Yes. A song holds up to eight drum tracks, each with its own row in the timeline, kit, level, mute, solo and lock. Add one with + Track (empty, seeded, a copy or a percussion layer), copy bars between tracks, and send the project back. When you open a project from someone else MeterForge offers to lock their drum tracks, and MIDI and stems export each drum track separately.</p>
+        </details>
+        <details>
+          <summary>Will a friend hear my tone if they don't have my plug-ins?</summary>
+          <p>Yes. A saved project holds a recording of what your plug-ins sound like, so a friend without your amp sim or drum plug-in still hears your tone. With the plug-in installed it plays as always, and your own recordings and settings are never touched. The recording is made in the background after each save and adds a few MB for each minute of each printed track, and you can turn it off in the Edit menu.</p>
         </details>
         <details>
           <summary>How will I know what changes between versions?</summary>
